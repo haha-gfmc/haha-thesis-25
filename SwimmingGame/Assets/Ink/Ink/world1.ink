@@ -55,23 +55,6 @@ VAR talkedToThisCoralnet=false
 
 VAR removedLibraryEntranceBlock=false
 
-=== coralnetEnd ===
-~pauseTutorial(false)
-{ npcsTalkedTo > 2:
-    ~finishTutorialPart(11)
-}
-~ continueSinging()
-~ restoreNPCsVolume()
-~ restoreSwimmingVolume()
-~ activateBorder("coral",false)
-{ removedLibraryEntranceBlock==false:
-    ~triggerMetamorphosisObject("Roadblock - Library Entrance")
-    ~removedLibraryEntranceBlock=true
-    ~ overrideRotationWithSpeed("Roadblock - Library Entrance",1.5)
-    ~ playOneShot("event:/Non-Diagetic SFX/Wipe With Note - Short",0.5)
-    ~ addRumbleWithTimeout(0.5,0.5,1,1)
-}
--> END
 
 === coralnetAddedAnswer ===
 ~ triggerMetamorphosis()

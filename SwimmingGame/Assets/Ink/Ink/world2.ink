@@ -1,5 +1,8 @@
 INCLUDE Functions.ink
 
+// TO-DOS:
+    // Add possibility of rejecting Enkidu. Then there's an attraction point, and it makes the interactions in their chamber go differently (like ch 1)
+
 VAR talkedToVirgin=false
 
 
@@ -196,16 +199,31 @@ VAR metEnkidu=false
 -> npcStart2 ->
 ~changeDesire("<br>Find a way out of <br>the party.")
 Enkidu: Hello there!
-MC: ...Hello?
-Enkidu: That's how they start conversations on the surface!
-MC: Oh...
+MC: ...Huh?
+Enkidu: Hello! That's how they start conversations on the surface!
+MC: Oh.
 ~ metEnkidu=true
-~ changeStartKnot("EnkiduAtParty2")
+~ changeStartKnot("EnkiduAtParty1_1")
 ~ switchObject("Roadblock 1",false)
 -> npcEnd ->
 -> END
 //ISABELLE possibility-MC shares slang they know from the surface but it's wrong or they get embarassed?
 // could be fun if this dialogue is initiated by enkidu
+// BUMP ^ ^
+
+//Maybe for this one they're hanging from the ceiling or sth crazy/not dancing
+=== EnkiduAtParty1_1 ===
+# color: 2A3B5A
+# outline: FFF383
+-> npcStart2 ->
+MC: "Yellow".
+Enkidu: Hello!
+MC: What?
+Enkidu: It's "hello" not yellow!
+MC: ...Ah!
+~ changeStartKnot("EnkiduAtParty2")
+-> npcEnd ->
+-> END
 
 //Maybe for this one they're hanging from the ceiling or sth crazy/not dancing
 === EnkiduAtParty2 ===
@@ -218,6 +236,8 @@ Enkidu: I'm using psychic power to recenter the party vibes!
 -> npcEnd ->
 -> END
 
+VAR enkiduAttraction=0
+
 === EnkiduAtParty3 === //Room 5
 # color: 2A3B5A
 # outline: FFF383
@@ -225,8 +245,17 @@ Enkidu: I'm using psychic power to recenter the party vibes!
 ~continueSinging()
 ~ setFMODGlobalParameter("npcSingingVolume",0.8)
 Enkidu: You are still not dancing!
-MC: I realize that..
-Enkidu: Change that!!
++   [I know.]
+    MC: I realize that..
+    Enkidu: Change that!!
++   [I want to dance with you.]
+    MC: I want to dance with you.
+    Enkidu: I'm busy!
+    ~enkiduAttraction=1
++   [Leave me alone.]
+    MC: Leave me alone!
+    Enkidu: Okay!
+    ~enkiduAttraction=-1
 ~changeStartKnot("EnkiduAtParty4")
 ~ switchObject("Roadblock 2",false)
 -> npcEnd ->
@@ -238,6 +267,15 @@ Enkidu: Change that!!
 -> npcStart2 ->
 ~continueSinging()
 ~ setFMODGlobalParameter("npcSingingVolume",0.8)
+{
+- enkiduAttraction=-1:
+    MC: Sorry about earlier...
+    Enkidu: That's okay! You must be overwhelmed!
+    MC: Y... yes.
+    ~enkiduAttraction=1
+- enkiduAttraction=1:
+    ~enkiduAttraction=2
+}
 MC: So... About your whole "name" thing --
 Enkidu: Are you seriously trying to have a conversation with me right now??
 MC: Yes?
@@ -260,20 +298,37 @@ MC: ...
 -> npcEnd ->
 -> END
 
+VAR heardEnkiduCompliment=false
+
 === EnkiduAtParty6 === // White Room 1
 # color: 2A3B5A
 # outline: FFF383
 -> npcStart2 ->
-~continueSinging()
+~ continueSinging()
 ~ setFMODGlobalParameter("npcSingingVolume",0.8)
 Enkidu: I like your style!
-MC: I think I'm acting really awkwardly...
-Enkidu: You are! There's a quiet melancholy about you! It's so different! I love it!
++   [Thanks.]
+    MC: I think I'm acting really awkwardly...
+    Enkidu: You are! There's a quiet melancholy about you! It's so different! I love it!
+    {heardEnkiduCompliment:
+        ~enkiduAttraction+=1
+    }
+    ~heardEnkiduCompliment=true
++   [You're annoying me.]
+    MC: You're annoying me.
+    Enkidu: Heard!
+    But you keep talking to me!
+    {heardEnkiduCompliment:
+        ~enkiduAttraction-=1
+    }
+    ~heardEnkiduCompliment=true
 ~changeStartKnot("EnkiduAtParty5")
 ~ switchObject("Roadblock 3",false)
 -> npcEnd ->
 -> END
 
+
+VAR gotInvitedByEnkidu=false
 
 === EnkiduAtParty7 === // Room 7
 # color: 2A3B5A
@@ -282,9 +337,46 @@ Enkidu: You are! There's a quiet melancholy about you! It's so different! I love
 ~continueSinging()
 ~ setFMODGlobalParameter("npcSingingVolume",0.8)
 Enkidu: Meet me later! I want to be alone with you.
-MC: Why? I mean, um. Where? #speed: fast
-Enkidu: You'll find me!
-~ switchObject("Roadblock 4",false)
++   [Okay.]
+    MC: O--okay! #speed: fast
+    Enkidu: You'll know where to find me!
+    { gotInvitedByEnkidu=false:
+        ~enkiduAttraction+=1
+    }
+    ~gotInvitedByEnkidu=true
++   [Why?]
+    MC: Why? I mean, um. Where? #speed: fast
+    Enkidu: You'll find me!
++   [No thanks.]
+    MC: I'm really not interested.
+    Enkidu: I guess I misread the vibes. Sorry!
+    ~enkiduAttraction-=1
+- ~ switchObject("Roadblock 4",false)
+~changeStartKnot("EnkiduAtParty8")
+-> npcEnd ->
+-> END
+
+=== EnkiduAtParty7 === // Room 7
+# color: 2A3B5A
+# outline: FFF383
+-> npcStart2 ->
+~continueSinging()
+~ setFMODGlobalParameter("npcSingingVolume",0.8)
+MC: Where will you be, anyway?
+{ 
+- enkiduAttraction<=-2:
+    Enkidu: What's with the attitude?
+    It looks like you're not really enjoying yourself, anyway. You should go outside.
+    // move camera to show outside.
+- enkiduAttraction<=0:
+    Enkidu: Hmm... You can find out for yourself!
+    Enkidu: But maybe you need to cool off first! Check out the outdoor patio!
+    // move camera to show outside.
+- else:
+    Enkidu: Follow your heart!
+    Enkidu: But if you need a breather, you can go outside for a bit! Then follow your heart.
+    // move camera to show outside.
+}
 -> npcEnd ->
 -> END
 
@@ -304,7 +396,7 @@ VAR saidNo=false
 Enkidu: {Let's do it.|Come on.|There is only the current moment.|I want us to entangle.}
 Now.
 +   [Yes!]
-    MC: Don't we need to harmonize more first?
+    MC: Yes, but don't we need to harmonize more first?
     Enkidu: When you're with me, little minnow, you don't need to do anything.
     Enkidu: Just let it out.
     ~loadLevel("Main Act 2 - 1")
@@ -327,6 +419,42 @@ Now.
 --> npcEnd ->
 -> END
 = chat
+{ 
+- enkiduAttraction<=-2:
+    -> foreplay1 ->
+- enkiduAttraction<2: 
+    -> foreplay2 ->
+- else:
+    -> foreplay3 ->
+}   
+Enkidu: I would like to do it with you.
+{ enkiduAttraction<2:
+    MC: Oh!
+    Enkidu: Would you like to as well?
+    MC: Y-yes.
+    If that's not too forward. #speed: fast
+    Enkidu: Sweetheart, I'm all about forwardness.
+- else:
+    MC: Me too.
+}
+->->
+= foreplay1
+Enkidu: Why are you here?
+You didn't seem very receptive to my advances.
+MC: Um... I guess I...
++   [I was flirting.]
+    MC: I.. was trying to flirt.
+    Enkidu: Ha... hahahahah! You're really like nobody else, little minnow!
++   [I changed my mind.]
+    MC: I changed my mind. I think you're.. very attractive.
+    Enkidu: Haha! Why thank you, little minnow.
++   [That's right.]
+    MC: That's right. I'm not interested.
+    Enkidu: Yet you're here.
+    ~pause(2)
+    Enkidu: Hahaha! You're so adorable! I can see that you're shaking, trying to keep that tough demeanor. I love it!
+- ->->
+= foreplay2
 MC: It's so much quieter in here.
 ~talkedToEnkiduBeforeMainAct1=true
 Enkidu: Do you like it?
@@ -334,12 +462,10 @@ Enkidu: Do you like it?
 +   [No.]
 +   [It's fine.]
 - MC: It's --
-Enkidu: I would like to do it with you.
-MC: Oh!
-Enkidu: Would you like to as well?
-MC: Y-yes.
-If that's not too forward. #speed: fast
-Enkidu: Sweetheart, I'm all about forwardness.
+->->
+= foreplay3
+MC: I want you.
+Enkidu: Good.
 ->->
 
 // Main act happens, then short climax interrupted by Enkidu

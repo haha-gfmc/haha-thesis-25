@@ -1,9 +1,19 @@
 INCLUDE Functions.ink
 
+VAR coralnetAnswer=""
+
 === npcStart3 ===
 ~world=3
 -> npcStart ->
 ->->
+
+=== coralnetEnd ===
+~pauseTutorial(false)
+~ continueSinging()
+~ restoreNPCsVolume()
+~ restoreSwimmingVolume()
+~ activateBorder("coral",false)
+-> END
 
 //GLOSSARY:
 // SP3: the main love interest in this chapter, stands for "Sex Partner 3"
@@ -12,6 +22,7 @@ INCLUDE Functions.ink
 // discurcenter: place where this chapter takes place/conference-like event 
 // drought: the big event in which a bunch of merpeople migrated to the surface, and now there's only a few of them left.
 // desert-ers: slur for people who left for the surface
+// E-Act: entanglement
 
     
 
@@ -58,14 +69,18 @@ INCLUDE Functions.ink
 Add an answer?
 +   [wanna meet up?]
     > wanna meet up still?
+    ~coralnetAnswer="> wanna meet up still?"
 +   [let's meet up!]
     > come on, let's meet up! i know you want to.
+    ~coralnetAnswer="> come on, let's meet up! i know you want to."
 +   [i want to meet you.]
     > it's getting too hard, i can't stand it anymore. i want to meet with you.
+    ~coralnetAnswer="> it's getting too hard, i can't stand it anymore. i want to meet with you."
 // thoughts: can i include more foreshadowing about this world & what it's like?
     // can we include a way to physically recognize the pen pal? (but obscure and could be lots of people)
     // can we see some sorta visuals in the beginning? what could it look like? but also making it lazy
-- -> END
+- ~changeDesire("Distract yourself.")
+-> END
 
 
 === welcome ===
@@ -83,7 +98,7 @@ MC: Um... None of them match my colors. Sorry.
 
 
 === pressAGuru1 ===
-// conference guy presenting talking through pressing A
+// conference guy presenting talking through pressing X
 NPC: Harmonizing! We all love doing it, right?
 It feels just "right", to sing a resonant note. Right?
 But isn't harmonizing what got us into this mess in the first place? It's what leads to the E-Act!
@@ -95,15 +110,16 @@ NPC: I'm sure we can all think of a time when we were able to jump into someone 
 NPC3: There was this one time...
 NPC4: Yes, but how to reliably trigger it?
 NPC: There is a way! Through my highly-developed psychic powers, I have found it.
-All you have to do is to press "A"!
+All you have to do is to press "X"!
 // would be funny if the tutorial that pops up says "actually, press X" if u r on keyboard. i thought it d be too corny to have the NPC say it
-Try it! Swim up to your neighbor, and press A!
+    // Edit, i just changed it to x
+Try it! Swim up to your neighbor, and press "X"!
 -> END
 
-// the tutorial should probably say "maybe try again?" if u press A and it doesn't work.
+// the tutorial should probably say "maybe try again?" if u press X and it doesn't work.
 
 === pressANPC1 ===
-NPC: All this time, all we had to do was press A!
+NPC: All this time, all we had to do was press "X"!
 Who could've thought it was this easy?
 MC: Um, is it always that reliable for you?
 NPC: What do you mean?
@@ -122,9 +138,9 @@ NPC: To be honest, I've always found singing and harmonizing really crass. I'm g
 -> END
 
 === pressANPC4 ===
-NPC: Pressing A is so intuitive! And no more having to listen to just about anyone who decides to open their mouth.
-MC: But what about consent? Isn't this worse because anyone can just "press A" on you?
-NPC: Have you noticed the little "A" floating above my head? If I didn't want to talk to you, I'd just make it disappear.
+NPC: Pressing X is so intuitive! And no more having to listen to just about anyone who decides to open their mouth.
+MC: But what about consent? Isn't this worse because anyone can just "press X" on you?
+NPC: Have you noticed the little "X" floating above my head? If I didn't want to talk to you, I'd just make it disappear.
 MC: Huh... How do I make one?
 NPC: What do you mean? You've had one this whole time.
 MC: What?! How do I make it disappear?
@@ -139,7 +155,7 @@ MC: ...I've been working on it.
 NPC: So what do you think? Isn't it so much more convenient?
 MC: I don't know.. It doesn't always work for me.
 NPC: How so?
-MC: Well, I press A, but most times it's just that nothing happens.
+MC: Well, I press X, but most times it's just that nothing happens.
 NPC: Hmm.. Curious. You probably just need more practice.
 MC: But, also, what about picking choices? Wouldn't that still require singing and potential harmonization..?
 NPC: Oh, that's simple. Just use the arrow keys, then press X!
@@ -161,7 +177,9 @@ NPC: Oh, that's simple. Just use the arrow keys, then press X!
     // HAN COMMENT: I kind of like the idea that no one knows who invented the chasity cage. And they just all went along with it. I think this would make the ppl in chapter 3 look more chaotic -- like none of them knows whats going on but they just trapped here and slowly going crazy. Having an inventor that created a trend or a device that everyone uses to me sounds like a leader or mastermind. Which i think would undermine the atmosphere.
 
 // meeting powerful psychic who controls currents
-    // same as "Press A" NPC?
+    // same as "Press X" NPC?
+    
+// conference person: psychologist who comes up with why people yearn for the surface (sth freudian)
 
 === SP3conference ===
 // swimmer finds SP3 talking first mentioning the chastity cage. people respect and agree with it. then they talk about their theories about the surface, and they get booed off.
@@ -169,9 +187,9 @@ NPC: Oh, that's simple. Just use the arrow keys, then press X!
 SP3: You may know me as the inventor of the protection devices I see many of you are wearing around your necks.
 For those unfamiliar, the device stops the entanglement organ from coming out, allowing us to safely collude without the threat of unwanted... "development".
 NPC1: I love my tangle preventer! I was scared I had to live out as a hermit because I simply cannot get a hold of my compulsions. Even now I feel...
-NPC2: What I really like is when my organ is trying to come out and it pushes against the cage! It feels really nice, maybe even better than the E-act itself...it's okay to enjoy that, right?
+NPC2: I really like when my organ tries to come out and it pushes against the cage! It feels really nice, maybe even better than the E-act itself... it's okay to enjoy that, right?
 SP3: Um. Anyway. I'm glad to see my invention helping so many of us.
-SP3: As we all know, entanglement leads to the bodily change that makes our yesterday-siblings yearn for the surface, which is why we all abstain.
+SP3: As we all know, entanglement leads to the bodily change that makes the desert-ers yearn for the surface, which is why we all abstain.
 But, my fellow beneathlings. We cannot stop at prevention! There is more work to be done!
 NPC3: Yes, exactly!
 NPC4: We have to do more and more and more!
@@ -192,28 +210,32 @@ SP3: Have you ever wondered why all these changes have been taking place, in the
 NPC1: I guess not really. But that's just me, not one to linger.
 NPC3: I think they were born with a sick and deeply evil gene.
 NPC2: One of my friends said it had to do with the planets' alignment...
-SP3: Yes! Planets! That's exactly it!
-The dry are aliens from outer space!
+SP3: Yes! Planets! Exactly!!!
+The dry are.... ALIENS FROM OUTER SPACE!!!
 NPC1: What?!
 NPC2: I knew it. I always had a hunch.
 NPC3: Well, evidently. One could infer this very easily.
-SP3: They have brainwashed our brethren into changing, but they cannot affect the rest of us.
-So, they will use their nefarious alien technology to DESTROY THE REST OF US INSTEAD!!!
+SP3: They have brainwashed our brethren into changing. HOWEVER, for some unknown reason, there are those whom they cannot affect (us!).
+So what will they do?
+~pause(2)
+They will use their nefarious alien technology to DESTROY THE REST OF US INSTEAD!!!
 SP3: (If those brethren of course were even that in the first place. They could have been aliens in disguise all along. But I digress...)
     // HAN COMMENT: Maybe instead of declearing a war against ppl in the surface, SP3 propose a test on everyone in the conference to make sure there is no alien in disguise. And the test requires someone's blood or whatever, and people feel negative in doing that so they kicked sp3 out. Maybe to make the stake even higher SP3 can unwillingly do the test on one of the merpeople and kill them because the test says the subject is one of aliens.
+        // hatim response:
 NPC1: We– We– We can't let that happen!
 NPC2: Someone has to do something!
 NPC3: More than just one! Several people must do something!
 NPC4: I am in complete agreement!
-SP3: I'm happy to hear this. 
-I have been working on special, deadly devices, which will allow us to fight back against them. 
-Devices that will allow us to kill an alien instantly (I already have a working prototype), and a suit that will allow us to – temporarily – breathe on the surface.
-// pause
+SP3: I'm relieved to hear this..
+This is good. We should do something. And I have the tools.
+I have been developing special, deadly devices, that will allow us to fight back against the surfaceans. 
+These devices kill an alien instantly (I already have a working prototype), and I'm also working on a suit that will allow us to – temporarily – breathe on the surface.
+~pause(2)
 NPC2: That sounds SCARY.
 NPC4: Would we really have to go there? Why can't you also invent automatons to do the killing for us?
 NPC1: Exactly! I had the same thought!
-SP3: We don't have the time!
-SP3: My friends, you have to be COURAGEOUS! We are facing EXTINCTION!!
+SP3: There is no time!!
+SP3: My friends, you have to be COURAGEOUS! We are facing EXTINCTION!! We need to act now.
 NPC1: Speak for yourself.
 NPC3: I wouldn't say I quite consider you a friend..?
 SP3: It doesn't matter!! 
@@ -222,11 +244,16 @@ I'm not sure if I explained this really well--
 NPC3: I mean... I'm sure they'll forget all about us eventually. They probably already have!
 NPC1: Yes! That's what I was thinking. Why would they worry about little old us down here?
 NPC2: Of course, it would be nice to spread carnage and destruction but –
-SP3: You– you don't understand! CAN'T YOU SEE?! We have to do this now! Or else.. or else...
-// pause
-NPC1: I'm really not sitting well with the vibe you're currently giving out. Can we–?
-SP3: Hear me out--
+SP3: You-- you don't understand! CAN'T YOU SEE?! We have to do this now! Or else.. 
+...or else... #speed: slow
+~pause(2)
+SP3: Oh no. Wait. You're all. I get it now.
+You're all aliens! I'm surrounded by them. We're much too late. Oh no. This cannot be--
+NPC3: That's a very inappropriate thing to say. I know I'm not an alien.
+NPC1: I'm really not sitting well with the vibe this person is currently giving out. Can we..?
+SP3: W-wait! If there's any of you -- even just a single one! Who still has control of their mind, hear me out--
 NPC3: Yes, that is a good idea. Come on everyone, let's all focus our psychic energy...
+NPC4: Get them out of here!
 SP3: Wh– What? Wait, stop! You can't! I'm –
 // SP3 is carried away by current
 
@@ -250,7 +277,7 @@ What was that about?
 +   [They had a point.]
     MC: Well, I don't know, maybe they had sort of a point...?
     NPC: A point... like a spike? A knife? 
-    That would surprise me. Frail fish like that, I'm sure they've never been in a fight in their life. That's why they have to build odd devices.
+    That would surprise me. Frail fish like that, I'm sure they've never been in a fight in their life. That's why they had to build odd devices.
     We're protecting them from themself, really... They wouldn't last a second up there.
     Me, otherwise..
     MC: So you're thinking of going?
@@ -270,7 +297,7 @@ NPC: Should such technology – if it's even possible – really be unleashed in
     MC: Technology is not a matter of if, it's a when. Who are we to stand in its way?
     NPC: ...Yes, maybe you're right. I'm sure we were always meant to have these tangle preventers.
     MC: It is a natural evolution because we ourselves are part of nature.
-    NPC: Exactly.
+    NPC: Exactly. That individual may have wicked methods and ideas, but they served as an extension of the great current.
 +   [No.]
     MC: Of course not. What if the aliens get ahold of it?!
     NPC: You mean you believe in that stuff...?
@@ -278,9 +305,9 @@ NPC: Should such technology – if it's even possible – really be unleashed in
     NPC: Yes. That would be very bad.
 +   [We need it.]
     MC: We have to fight back against the aliens. So if it's possible, we need to make it happen.
-    NPC: You mean you believe in that stuff...?
+    NPC: You mean you believe in that stuff...? Do you think I'm one too, like they were implying?
     MC: As a joke! Or like, a thought experiment. Haha.
-    NPC: I don't think it's funny at all. Or a very useful experiment.
+    NPC: I don't think it's funny at all. Nor a very useful experiment.
     MC: Sorry..
 - -> END
 // ISABELLE COMMENT: Another good choice moment, i like how each of them gives a clear way to express a strong opinion. I wonder what it would be like if the NPC gives a different piece of lore about the aliens or the deep dark ocean that is connected to the way you answered?
@@ -288,22 +315,22 @@ NPC: Should such technology – if it's even possible – really be unleashed in
 == SP3conferenceAftermath3 ==
 NPC: I mean, other planets, aliens who want to kill us, it's the stuff of make-believe. Right?
 MC: Totally. They're sick.
-NPC: It makes me think, should we even be wearing these devices knowing that they came from the same diseased mind? Why don't YOU wear one?
-// ISABELLE COMMENT: Whose dieased mind?
+NPC: It makes me think, they made the tangle preventers...
+Should we even be wearing these devices knowing that they came from the same diseased mind? Why don't YOU wear one?
 MC: They um, haven't made a model that fits me. My organ comes out of my...
-NPC: Oh, please, spare the details! It makes me light-headed.
-Sick, I mean! Disgusted. Never again shall I partake.
+NPC: Oh, oh, oh, please, spare me the details! It makes me light-headed..
+Sick, I mean! Disgusted. Never again shall I partake in the E-act.
 MC: I feel the same way.
 -> END
 
 == SP3conferenceAftermath4 ==
-NPC: Dangerous ideas, that one... Do you agree?
+NPC: Dangerous ideas, that one... Do you agree with me?
 MC: Sure, but... what if it's true? What if the aliens do come for us?
-NPC: What if the water turned poisonous? What if my teeth disappeared? What if I woke up and my tail turned into feet? We can't worry about every random thing!
+NPC: What if the water turned poisonous? What if my teeth disappeared? What if I woke up and my tail turned into feet?! We can't worry about every random thing!
 MC: I think that last thing actually happened to someone I know..
 NPC: We have each other! And that's really all matters. If the aliens do eventually appear, we'll, uh.
-We'll figure something out, I'm sure.
-I don't wanna risk dying on the surface for that one's ideas. We don't even know if their breathing-devices work.
+We'll figure something out. I'm sure.
+I don't want to risk dying on the surface for that one's ideas. We don't even know whether their breathing-devices work.
 MC: Totally. Yeah.
 -> END
 
@@ -311,7 +338,34 @@ MC: Totally. Yeah.
 
 //Drowned NPC
 
+
+
 // just some random NPCs
+
+== drownedNPC1 ==
+-> npcStart3 ->
+MC: Are you.. okay?
+~pause(2)
+MC: Guess not.
+-> npcEnd ->
+-> END
+
+== drownedNPC2 ==
+-> npcStart3 ->
+MC: Are you okay?
+NPC: My gills... have shrunk... I can't... breathe anymore... #speed: slow
+MC: Oh-- oh no! M--maybe you should.. Maybe you should go to the surface?
+NPC: What... are you... crazy? Don't... even... insinuate it... #speed: slow
+-> npcEnd ->
+-> END
+
+== drownedNPC3 ==
+-> npcStart3 ->
+MC: Do you need help?
+NPC: No... I'm sure... my gills.. will grow... back...
+-> npcEnd ->
+-> END
+
 == conferenceNPC1 ==
 NPC: I recognize you, from Enkidu's party. 
 Didn't you go up to the surface with the rest of them?
@@ -326,9 +380,52 @@ Didn't you go up to the surface with the rest of them?
     But um, yeah, me neither.
 - -> END
 
+// one of the "aliens" from world 2
+== conferenceAlien1 ==
+-> npcStart3 ->
+{->chat1->|->chat2->}
+-> npcEnd ->
+-> END
+= chat1
+MC: Oh, you're here!
+NPC: Hm? Do I know you?
+MC: Oh.. No, I don't think we've met, but.. I thought everyone else like you left for the surface.
+NPC: I'm sorry, "like me"? What is that supposed to mean?
+MC: Ummm... I take it back, sorry. I'm not sure what I meant..
+NPC: Very rude.
+->->
+= chat2
+MC: But you're.. one of Enkidu's followers, aren't you?
+NPC: What makes you say that?
+MC: Just the way you.. the way you look.
+NPC: And how do I look?
++   [Pretty.]
+    MC: You're.. pretty.
+    ~pause(2)
+    NPC: Thanks I guess.
++   [Particular.]
+    MC: You're.. particular. Like, I've only seen people who look like you at Enkidu's party.
+    NPC: So..?
+    MC: ...you're right. Nevermind.
++   [Nevermind.]
+    MC: Nevermind.
+- ->->
+
 // end of optional dialogue
 
+== redHerring0 ==
+-> npcStart3 ->
+NPC: Sorry cutie, I 'm trying to listen to this discurse. Could we talk later maybe?
+MC: Oh, s--sure.
+->npcEnd->
+->END
+
 == redHerring1 ==
+-> npcStart3 ->
+{->chat1->|->chat2->|->chat3->|->chat4->}
+-> npcEnd ->
+-> END
+= chat1
 NPC: Were you listening to all that?
 MC: Oh, yeah. That was totally, um, crazy, right?
 NPC: Oh sure. 
@@ -342,89 +439,134 @@ MC: So, have you listened to –
 NPC: What was that?
 MC: Oh no, you first.
 NPC: It's ok. I was just filling space. What were you saying?
-MC: Ah... I was thinking, have you listened to anything interesting here..?
-NPC: Oh, yeah. There was this person speaking on coralnet and our gradual loss of oral tradition in post-drought society.
-MC: ...! So you're also into coralnet?
+MC: Ah... I was thinking, have you listened to any interesting discurse here..?
+NPC: Oh, yeah. There was this person talking about coralnet and the decay of oral tradition post-Great-Drought.
+MC: ...! 
+So.. you're also into coralnet?
 NPC: Oh yeah, haha. Sure, you could say that.
 I actually just..
 MC: ..Yes?
 NPC: ...nevermind, haha.
 MC: What is it?
-NPC: Well, I found this lone coralnet somewhere around here, and I was chatting with this person... Anyway, it doesn't matter.
-MC: Were you.. Did you peruse it recently?
-NPC: Oh yeah, just now actually, haha.
-// PAUSE
+NPC: Well, I found this lone coralnet somewhere around here, and I was chatting with this person... 
+Anyway, it doesn't matter.
+MC: Were you.. Did you sing in it, recently?
+NPC: Oh yeah, just now actually. Haha.
+~pause(2)
 MC: Anyway, I have to get somewhere.
-NPC: Sure. I'll see you around.
-MC: Y–yeah, I... hope so.
--> END
-
-== redHerring11 ==
+NPC: Sure. I'll see you around, cutie.
+MC: Y–yes, I... hope so.
+~ changeDesire("Return to the coralnet")
+->->
+=chat2
 MC: So, you don't wear a tangle preventer, I noticed..
 NPC: Yeah. They're cramping my style.
 MC: That's cool.
-// pause 
+~pause(2)
 NPC: You also don't wear one.
-MC: Nope.
+MC: No.
 NPC: Nice.
-MC: Yeah.
--> END
+MC: Yes.
+->->
+=chat3
+NPC: What are you up to?
+MC: I think I was going to.. read some coralnet.
+NPC: Ah. Have fun.
+MC: ...
+NPC: What's that look?
+MC: Oh, you know. I'm going to see if anyone replied to my message.
+NPC: That's cool. Good luck.
+MC: ...
+NPC: Alright.
+->->
+= chat4 
+NPC: Have fun at the coralnet.
+->->
 
 // back outside, protagonist finds SP3 standing in front of the coralnet they want to use
 == SP3atEdge ==
-// maybe it's easy to press A with SP3, as opposed to other characters
-SP3: AGH! How did you connect with me?!
-MC: I used your "A"..
-SP3: My.. Ugh, how do you  get it off?!
-// ISABELLE COMMENT: Good joke
+// maybe it's easy to press X with SP3, as opposed to other characters
+SP3: AGH!! How did you connect with me?!
+MC: I used your "X"..
+SP3: My.. Ugh, how do you  get it off?!?!
 MC: I haven't figured that out either..
-SP3: Ok, well, what do you want?
+SP3: Ok, well. What do you want?
 MC: Um.. were you...
 SP3: I'm sorry?
-MC: Do you... No, it can't be..
+MC: Do you... No... It can't be.
 SP3: WHAT?!
-MC: Were you using that coralnet just now?!
-// pause
+MC: Were you using that coralnet just now?! #speed:fast
+~pause(2)
 SP3: What? No.
-No one uses those anymore. Besides, I'm working on something way better than coralnet...
-// pause
+No one uses those anymore. Besides, that's outdated technology.
+~pause(2)
 SP3: Oh, I see. I'll get out of your way.
-MC: Thanks... Um, by the way..
+MC: Thanks.
+Um.. Actually, by the way..
 SP3: Yes?
-MC: About what you were saying at discurcenter.. Do you really think the aliens will come and kill us all?
-SP3: You have to be really stupid to NOT see how obvious that is.
-MC: ...
-That's a mean thing to say.
-SP3: Well, it's reality. I hope one day – soon – you will all wake up to it.
-SP3: Oh, and, I recognize you now.. You're that one with the deformation..?
-MC: ...Sure, yeah. Your tangle preventer doesn't fit my physionomy.
-SP3: And I apologize about that, truly. I will work on a prototype for you soon, very soon, as soon as I can find the time, but... the mission comes first.
-MC: Oh. Okay. Thanks, that's a relief.
-SP3: You're welcome. Can you close your eyes while I leave?
+MC: About what you were saying at discurcenter.. About the aliens and how they're going to kill us...
++   [Do you believe it?]
+    MC: Do you really think the aliens will come and kill us all?
+    SP3: You have to be really stupid to NOT see how obvious that is.
+    MC: ...
+    That's a mean thing to say.
+    SP3: Well, it's reality. I hope one day – soon – you will all wake up to it.
++   [Is it serious?]
+    MC: Is it really that serious?
+    SP3: You have to be really stupid to NOT see how obvious that is.
+    MC: ...
+    That's a mean thing to say.
+    SP3: Well, it's reality. I hope one day – soon – you will all wake up to it.
++   [Are you okay?]
+    MC: Or actually.. are you okay? They handled you pretty roughly back there.
+    SP3: It doesn't matter. That was a mere setback.
+- MC: But... do you really think everyone back there were aliens as well?
+SP3: Perhaps I overreacted after being ridiculed. But probably at least some of them...
+SP3: Oh, and, I recognize you now.. You're that one with.. the deformation?
+MC: Your tangle preventer doesn't fit my physionomy, yes.
+SP3: And I apologize for that, truly. 
+I will work on a prototype for you soon, very soon, as soon as I can find the time, but... the mission comes first.
+MC: Oh. Okay. 
++   [Thanks.]
+    MC: Thanks, that's a relief.
+    SP3: You're welcome.
+    
++   [Take your time.]
+    MC: Take your time. I understand the seriousness of the situation.
+    SP3: Thanks.
+- ~pause(2)
+SP3: Anyway, can you close your eyes while I leave?
 MC: ...? Sure?
-// ISABELLE COMMENT: close your eyes is a funny request haha
-// ISABELLE COMMENT: Does the MC want a tangle preventer?
 // closing eyes animation, SP3 DISAPPEARS, open eyes
+-> npcEnd ->
 -> END
 
-
-// back outside, coralnet, mysterious coralnet guy invites swimmer to meet somewhere. 
-// at conference, you'll recognize me..?
+VAR coralnetAnswer2=""
 
 == coralnet2 == 
-// YOUR ANSWER FROM INTRO
+{coralnetAnswer}
 > sure, yeah. sorry i wasn't checking these for a bit. meet me at the discurcenter.
-> you'll recognize me.
+> i think you'll recognize me.
 // MEET at a specific place? can't think where exactly rn
-Add an answer?
+{
+- coralnetAnswer2=="":
+    Add an answer?
+    ->answers->
+- else:
+    {coralnetAnswer2}
+}
+-> coralnetEnd ->
+-> END
+= answers
 +   [Okay!]
-    > okay! i'm excited to see you there!
+    ~coralnetAnswer2="> okay! i'm excited to see you there!"
+        
 +   [Sure.]
-    > sure, whatever. i may be around.
+    ~coralnetAnswer2="> sure, whatever. i may be around."
 +   [I'll be there!]
-    > i'll be there!!!! on my way now!!
-- -> END
-
+    ~coralnetAnswer2="> i'll be there!!!! on my way now!!"
+- {coralnetAnswer2}
+->->
 
     
 // back at conference
@@ -441,7 +583,12 @@ Add an answer?
     // at this point, we're kinda setting up "ooh it was always SP3..." classic romcom trope, but i think it's interesting that we just never find out who (or maybe there's a totally random generic NPC who implies it's them and MC doesn't catch on it)
     
 == redHerring2 ==
-NPC: What's going on?
+-> npcStart3->
+{->chat1->|{&->chat2->|->chat3->|->chat4->}}
+-> npcEnd ->
+-> END
+= chat1
+NPC: What's going on, cutie?
 MC: N–nothing much..
 NPC: You seem nervous.
 MC: Oh, really? Um, I wasn't trying to be, haha.
@@ -449,42 +596,50 @@ MC: It's just, I haven't done this in a while..
 NPC: Right.
 MC: But I'm glad we're meeting.
 NPC: Sure.
-// pause 
-MC: So, do you wanna go elsewhere..?
+~ pause(2)
+MC: So, would you like to go go elsewhere..?
 NPC: What for?
-MC: Oh, just, umm, we could also just talk here! That's ok too!
+MC: Oh, just, uuuuh, we could also just talk here! That's fine as well.
 NPC: As opposed to..?
 MC: W–well, you know, what we talked about, on the coralnet..
 NPC: Oh, that was you?
-MC: Yeah... I thought it was obvious.
-// pause 
-MC: Are you.. disappointed?
+MC: Yeah... Wasn't it.. obvious?
+~pause(2)
+MC: Are you disappointed?
 NPC: Oh no, sorry. Um, sure, I mean, we could talk more I guess...
-...But I usually prefer to keep those sort of things on the coralnet. Preserve the anonymity and everything. It's kind of the idea of the whole thing, actually.
+...But I usually prefer to keep those sort of things on the coralnet. 
+Preserves the anonymity and everything. It's kind of the idea of the whole thing, actually.
 MC: But... didn't we say we would.. meet up?
 NPC: Huh? I don't think so.
-// pause
+~pause(2)
 NPC: Maybe it was someone else? You never know with these sort of things.
 MC: R–right.......
-NPC: You're the.. the person who was talking about recreational suffocation, right?
-// ISABELLE COMMENT: laughed at that 
+NPC: You're the person... who was talking about recreational suffocation, right?
 MC: What?
-NPC: You know, holding your body up on the surface until you can't take it anymore, for physical pleasure.
-MC: You go back and forth...?!
-NPC: Well, you know, if you don't entangle it's perfectly safe, you can stay right on the edge. And the pleasure is something totally different...
+~pause(2)
+MC: I'm going to go now.
+~changeDesire("Go back outside.")
+->->
+= chat2
+MC: Sorry, you were talking about..
+NPC: Recreational suffocation?
+NPC: You know, holding your body up on the surface until you can't take it anymore. For physical pleasure.
+MC: You go back and forth?!
+NPC: Well, you know, if you don't entangle it's perfectly safe.
+You can stay right on the edge. And the pleasure is something.. totally different.
 MC: I, uh, no, I don't, I don't think that was...
 MC: That wasn't me.
-// pause 
+~pause(2)
 MC: I should probably –
 NPC: Were you trying to entangle with me? Is that what's going on?
 MC: Well, no... I thought it was.. nevermind.
-// pause
+~pause(2)
 MC: But, since you ask..
 +   [Would you be interested?]
     MC: Would you.. be interested?
-    NPC: No, I just told you. I don't engage. I'm a beneathling.
-    I go up there for fun now and then but I don't actually want to change. That's sick.
-    // pause 
+    NPC: Huh? No, I just told you. I don't engage. I'm no desert-er.
+    I go up there for fun now and then, but I don't actually want to change. That would be sick. In a negative way.
+    ~pause(2)
     Sorry. I don't mean to judge.
     MC: ...
     NPC: I hope you can find whoever you were talking to.
@@ -494,17 +649,41 @@ MC: But, since you ask..
     // pause
     NPC: Well I hope you find.. whoever you were actually looking for.
     MC: Um, yeah. Okay.
-    // HAN COMMENT: Maybe here NPC can be like: are you still down to try with me at the surface tho?
-- -> END
-
-== redHerring3 ==
-NPC: Were you able to find your coralnet person?
+- ->->
+= chat3
+MC: What if...
+Maybe I could try this recreational.. suffocation?
+NPC: You seemed pretty grossed out just now.
+MC: Sorry. I was just.. taken aback.
+NPC: Okay.
+I don't know if you could take it.
++   [We could do it together.]
+    MC: Maybe we could.. try it together.
+    NPC: Uuh, no offense but. I think you kind of ruined the vibe.
+    MC: Oh.
+    ++   [But you called me cute?]
+        MC: But you called me cute earlier..?
+        NPC: yyyyeah, sure. I did. But that doesn't really mean much.
+        Don't take it personally.
+        MC: ...sorry for making it weird.
+    ++  [Okay.]
+        MC: Okay.
++   [I've done it before.]
+    NPC: Oh, really?
+    MC: But.. it didn't feel that good.
+    ~pause(2)
+    NPC: Sorry to hear that.
++   [You're right.]
+    MC: Yeah. You're probably right.
+- ->->
+= chat4
+NPC: So, were you able to find your coralnet person?
 MC: No. I think maybe I was just being pranked..
 NPC: That would be awful. I'm sorry if that's the case.
-// pause 
+~pause(2)
 MC: I think I'll go check back anyway, maybe they left another message.
 NPC: Sure, yeah, that's possible. Good luck.
--> END
+->->
     
 // time passes?
 
@@ -517,24 +696,45 @@ NPC: Sure, yeah, that's possible. Good luck.
 == SP3hideout1 ==
 // HATIM THOUGHTS: i feel like SP3's conspiracies are too general... it'd be better if somehow they were more specific/funny
 // HAN THOUGHTS: what if sp3 is setting up a trap here so no intruders can come in but mc accidentally ruined it. Or something along the line so that there is a power dynamic between the 2 to make mc feel more sorry than angry at sp3 claiming a space. It could also make the atmosphere a bit more vulnerable.
-SP3: AGHH! Stop using my A!! 
-And.. WHAT ARE YOU DOING HERE?!
-MC: I just wandered in.. what is this place?
-SP3: It's none of your business! Get out of here!!
-MC: What? I'm free to be wherever I want to be.
-SP3: This is MY spot! You can't be here!
-MC: "Your" spot? What makes it yours? And how do you even enforce such a rule?
-SP3: AGHHHH Just get out!!!
-// ISABELLE COMMENT: Intense genius can be super cool to play with, have you thought of any of your favorite intense genius archetypes? Maybe you could study those for inspo on the alien theories so you can make them more specific. 
-MC: I'm sorry, I.. I just came in here out of curiosity, but now I want to...
+SP3: Aha! You've fallen right into my trap!!
+MC: What? Let me go! What is going on?
+SP3: Devious alien! You will not ruin my plans!
+~pause(2)
+SP3: Oh, it's you.
+MC: Let me go! I'm not an alien!
+SP3: Oh yes? Let's see what this test I have developed says!
+MC: You made a test..?
+~pause(2)
+SP3: Huh. Negative.
+MC: Of course! Now untie me!
+// fade out, MC is untied
+SP3: Okay. Leave now.
+MC: But.. wait, what is this place?
+SP3: It's my spot. Now leave.
+MC: "Your" spot? 
+What makes it yours? And how do you enforce such a rule?
+SP3: AGHH! Just get out! Sorry about the trap but now I have to get back to work!
+MC: But... Now that I'm here, I kind of want to..
+// SP3: AGHH! Stop using my X!! 
+// And.. WHAT ARE YOU DOING HERE?!
+// MC: I just wandered in.. what is this place?
+// SP3: It's none of your business! Get out of here!!
+// MC: What? I'm free to be wherever I want to be.
+// SP3: This is MY spot! You can't be here!
+// MC: "Your" spot? 
+// What makes it yours? And how do you enforce such a rule?
+// SP3: AGHHHH Just get out!!!
+// // ISABELLE COMMENT: Intense genius can be super cool to play with, have you thought of any of your favorite intense genius archetypes? Maybe you could study those for inspo on the alien theories so you can make them more specific. 
+// MC: Look, I just came in here out of curiosity. I'll leave you alone if you want but now I want to...
+
 +   [Learn about the aliens.]
     MC: Can you tell me more about the aliens?
     SP3: ...Really?
     You're not making fun of me?
-    MC: Seriously! It seems.. exactly that, serious. I want to know more.
+    MC: Seriously! It seems.. exactly that, serious. I want to learn more.
     SP3: Okay...
 +   [Hang out.]
-    MC: Can we just hang out?
+    MC: What if we hang out together?
     SP3: Hang out?
     With... me?
     MC: Sure.
@@ -542,31 +742,46 @@ MC: I'm sorry, I.. I just came in here out of curiosity, but now I want to...
     MC: I don't know. We're both sort of outcasts?
     SP3: The only reason I've been outcasted is because of my ideas! It wasn't always like this... but they know I'm right!! 
     SP3: But... they're too cowardly. I don't know what to do anymore.
-    // pause
-    MC: Maybe you can tell me more about.. all this stuff?
-    SP3: I guess that change starts somewhere. Even if it's someone like you. Very well then. You'll be my first convert
-    MC: ...
+    ++  [It wasn't like this?]
+        MC: It wasn't always like this?
+        SP3: No! Everyone loved it when I made them those tangle-preventers. Not that I ever got anything good in return.
+        But no actually wants to raise a flipper. 
+        As soon as I started talking about actually doing something about it, I'm "crazy" and I have "dangerous ideas".
+        SP3: And now, for someone like you to pity me... I can't take it!
+        MC: ...
+        SP3: But look, maybe.. Maybe I can make you understand, at least.
+    ++  [Tell me more.]
+        MC: Maybe you can tell me more about.. all this stuff?
+        SP3: I guess.. that change starts somewhere. Even if it's someone like you. 
+        Very well then. You'll be my first adherent.
+        MC: ...
 +   [Entangle.]
     MC: I'm just looking for someone to entangle with.
     SP3: Are you.. you're kidding me?!
     You realize, we're about to GO INTO WAR. And you're thinking about entanglement? To try and join the enemy camp?!?!
-    MC: Look, it's not that serious. I've done it a bunch of times and I tried going to the surface too and nothing happened.
-    SP3: For now!!!
-    There is so little we know about the entanglement, and just because it didn't do anything for you, it doesn't make me safe from it!
+    MC: Look, it's not that serious. I've done it more than once and I even tried going to the surface, too, and nothing happened.
+    SP3: You did... WHAT?!
+    Nothing happened, for now!!
+    And even if you were "immune", just because it didn't do anything for you, it doesn't make me safe from the change!
     MC: Ok, fine, whatever. 
     SP3: IT'S NOT WHATEVER!!!
     SP3: For crying out loud, this is the most serious and important thing going on right now! If you don't get that...
-    I'll make you understand. Look around you. Do you think I'm just playing around here?!
+    I'll make you understand. Look around you. Do you think this is a joke?!
     MC: It kind of looks like it.
-    SP3: I am not. I'll explain everything to you. And then we'll see if you'll still want to entangle.
-    MC: .....Okay, sure.
+    SP3: It's not. I'll explain everything to you. And then we'll see if you'll still want to entangle.
+    MC: .....Okay, fine.
 - //SP3 moves around the room to show you stuff
-SP3: Alright, look at this. It's a fragment of the ancient temple where Enkidu's parties go on.
-I'm sure you've noticed this, but the way the rock (if it even is rock) is built, the intricacy, the precision...
-We don't have any technology to build such structures! If this was made by our ancestors, how could we have lost that knowledge?
-Simple: it must have been an alien civilization.
+SP3: Okay. Look at this. 
+It's a fragment of the ancient temple where Enkidu's parties go on.
+I'm sure you've noticed this, but the way the rock (if it even is rock) is built, the intricacy, so angular, the precision, the tiny indents...
+We don't have any technology to build such structures! If this was made by our ancestors, how could we have lost such useful knowledge?
+Simple. It must have been an alien civilization.
 // ISABELLE COMMENT: I see what you mean about your note feeling like it isn't that specific. I have a bunch of questions: What makes archetecture feel alien? What kind of evidence would you want to see to believe aliens exist? What does it mean if you entangle with an alien? What does it mean to SP3 to entangle? 
-Enkidu, of course, led everyone up to the surface during the big Drought. From the temple of the civilization that we know nothing about. 
+SP3: And if you look closely, you can even see depictions of people entangling.
+MC: Huh? I don't see it.
+SP3: It's stylized. You just have to look closely.
+~pause(2)
+Enkidu, of course, led everyone up to the surface during the Great Drought. From the temple of the civilization that we know nothing about and with the depictions of entanglement.
 // HAN COMMENT: a thing could be sp3 discovered the temple rocks are making a sound that mesmerize people and that is what enkidu uses to convert everyone in the party. And the sound could be the club music in chapter 2 haha.
 // HAN COMMENT: mc could say something like "I was there!" and shares a bit of their lore as well.
 
@@ -574,36 +789,46 @@ Enkidu, of course, led everyone up to the surface during the big Drought. From t
 Do you think that's a coincidence?!
 +   [Probably.]
     MC: Yeah..?
-    SP3: There is more, you'll see.
+    MC: And I still don't see the shapes.
+    SP3: No matter. There is more. You'll see.
 +   [No.]
     MC: You make a point...
+    MC: Now that I think about it, there were also those music-emitting rocks.. And no one even knew how they worked.
+    Maybe they... hypnotized everyone, with that other-worldly music! That must be it!
+    SP3: EXACTLY!
     SP3: I'm glad to hear that. Now, come this way.
-- SP3: I found this broken bottle floating around while migrating. Inside, there was this flimsy material with different repeating symbols.
-Complete nonsense. Interesting, of course. Fascinating even. But how could a normal person come up with this?
+- SP3: I found this broken bottle floating around while migrating. Inside, there was this flimsy material with squiggly symbols.
+Take a look. Complete nonsense, right? At first. But I analyzed it further...
+...and I realized that the symbols repeat, but in different configurations. Kind of like words and sentences. 
+In other words, this is a method of transmitting knowledge. A language! 
+Like coralnet, but you can see it all at once. And it doesn't decay in the same way.
+Now, do you understand how revolutionary that is? 
+If someone from our civilization has come up with it, first of all, could they even? And secondly, why wouldn't we already have adopted it?!
 What do you think?
 +   [Ridiculous.]
     MC: I've met lots of very creative people. They could come up with this.
-    Besides, you still haven't said anything that proves that these people are from outer space, and not just the surface.
+    I also don't really see what makes it better than coralnet. And besides...
+    ...you still haven't said anything that proves that these people are from "outer space", and not just the surface.
 +   [Huh...]
     MC: That really blows my mind. I don't know what to say.
     Well, actually, there is one thing...
-    I mean, all this makes sense, but how do you know they're from outer space? Why couldn't they just be people.. from the surface?
+    I mean, all this makes sense, but how do you know they're from outer space? Why couldn't they just be...
+    ...people, but from the surface?
 - SP3: Ok, first of all, people do not breathe air. That's simply not possible. We need water for proper brain development.
 These "people" must have totally foreign – alien – biology.
 MC: Okay...
-SP3: Now, take a look a this.
+SP3: And now, take a look a this.
 // shows you the rocket launcher
 // ISABELLE COMMENT: obsessed with rocket launcher just being there
 SP3: Do you have any idea what this might be?
 MC: ...No.
 SP3: Look inside. Do you see the way the inside is molded, perfectly shaped to host two persons next to each other in a seating position?
-// HAN COMMENT: what if there is a drown alien in the ship but both of mc and sp3 just thought thats not important.
-MC: ..I guess so?
-SP3: Now check this out.
+MC: What about this.. person? Is this an alien?
+NPC: Pay them no mind. Now check this out.
 // SP3 turns on the propulsion engine. It spouts out fire 
 MC: Wow! What is that?
 SP3: After some tinkering, I've come to understand it's some sort of mechanism that propels the machine forward at very high speeds. 
-So it's a machine that hosts up to 2 people for the sake of prompt long-distance traveling. In other words...
+So, it's a machine that hosts up to 2 people, for the sake of prompt long-distance traveling. In other words...
 +   [Interstellar travel.]
     MC: ...interstellar travel.
     SP3: Exactly.
@@ -611,38 +836,45 @@ So it's a machine that hosts up to 2 people for the sake of prompt long-distance
     SP3: Don't make fun of me.
     MC: I'm not.
     SP3: ...Are you?
-    MC: I still have a lingering question though: what makes you think they're going to try to kill us all?
+    MC: I still have a lingering question though: what makes you think they're will try to kill us all?
 +   [I don't know?]
     MC: I don't know..? I don't see what this proves besides the fact that people on the surface have different technology. 
-    SP3: It's obviously what a civilization predicated on interstellar travel would've needed to build!
+    SP3: It's obviously what a space-faring civilization would've needed to build!
     MC: But... what if they just wanted to go sort of far away in a short amount of time?
-    SP3: They could've "walked"!
-    // pause 
+    SP3: They could've "walked".
+    ~pause(2)
     MC: I guess so.
-    // pause
+    SP3: That's what they do on the surface.
+    MC: Right.
+    ~pause(2)
     MC: ...Anyway. Whether they're "aliens" or just people from the surface, it doesn't really matter. 
     SP3: Yes it does! And they are aliens!
-    MC: Okay. Regardless. I guess the more important question is, how do you know they're gonna try to kill us?
-- SP3: That part is easy. At this point (without even accounting for pre-existing aliens) since the great Drought, their numbers surpass ours.
+    MC: Okay. Regardless, the more important question is: how do you know they're going to try to kill us?
+- SP3: That part is easy. 
+At this point, especially after the Great Drought (without even accounting for pre-existing aliens), their numbers surpass ours.
 So they are stronger, so they will kill us. It's the law of nature.
-MC: But... most of these people, they were our friends. They wouldn't just turn their backs, just like that.
-SP3: Think about it: would our friends have left us, while in possession of their full capacities? 
-Of course not! They're obviously brainwashed. So whether or not they "would" do it doesn't matter. They're not in charge anymore.
-MC: ...The people at Enkidu's party didn't seem brainwashed?
+MC: But... most of these people, they were our friends. They wouldn't just kill us, just.. just like that.
+SP3: Think about it: would our "friends" have abandoned us, while in possession of their full mental capacities? 
+Of course not! 
+They're obviously brainwashed. So whether or not they "would" do it doesn't matter. They're not in charge anymore.
+~pause(2)
+MC: The people at Enkidu's party didn't seem brainwashed.
 SP3: Really?
 +   [Really.]
-    MC: Really. They seemed genuine. They were excited about going there, they were craving new experiences, they...
+    MC: Really. They seemed genuine. 
+    They were excited about going up there, they craved new experiences, they...
     SP3: But why? Where does the "craving" come from, without knowing what's waiting for them up there?
     MC: I don't know.
     SP3: Isn't it more realistic that some outsider entity PLACED the craving inside of them?
-    MC: ...I guess so.
+    MC: ...Maybe?
 +   [No.]
-    MC: No, you're right. They were acting as if they were in a trance. Like.. something, or somebody was controlling them.
-    I would be talking to them, but it would feel as if we're from completely different worlds.
+    MC: No, you're right. 
+    They were acting as if they were in a trance. Like.. something, or somebody was controlling them.
+    They were in complete bliss. It didn't make sense. As if the idea of going to the surface was totally natural.
     SP3: Exactly. That sort of difference cannot be bridged.
-- SP3: And of course... there is the possibility that they will not attack. That they will leave us in peace.
-But that is simply not how nature works. And what if we develop a way to turn them back? That would be a threat to their civilization.
-So we have to take the first move. I wouldn't want to risk the alternative.
+- SP3: And of course... there IS the possibility that they will not attack. That they will leave us in peace.
+But that's not a change I'm willing to take. And what if we develop a way to turn them back? That would be a threat to their civilization.
+So we have to make the first move.
 // ISABELLE COMMENT: I wonder what it would be like if SP3 has a kind of test for deciding who they can trust, and as a player you can fail it and get less info about the world, or pass it and be rewarded with SP3's grand plan?
 // HAN COMMENT: again here maybe if we go with the sp3 testing idea sp3 could test mc and confirm they are not an alien. And mc could be the first person that yield a negative result. And this could be lore accurate because in the end mc is the only person that cannot evolve. And maybe sp3's biggest secrect is they are also tested positive...
 // pause.
@@ -659,18 +891,18 @@ Any thoughts?
 - SP3: They're all around you! Also, what I have strapped on my person currently.
 MC: And how do they work?
 SP3: It's very simple. I press this trigger right here...
-... and tiny projectiles fly over to the enemy, piercing and causing irreparable bodily harm. It uses the same technology as the propulsion device. 
-MC: Huh. So you've been using their tech.
+... and tiny projectiles fly over to the enemy, piercing and causing irreparable bodily harm. It's the same principle as the propulsion device. 
+MC: Huh. So you've been using their technology.
 SP3: We must! It doesn't please me of course, but we cannot let ourselves be surpassed! We must level the field!
 MC: And the propulsion device..
 SP3: Ah, you've noticed! 
-It's pointed straight towards a tunnel going up to the surface, and when I have mobilized the masses, we will use it to rapidly launch and take them by surprise!
-MC: This.. goes up to the surface?
+It's pointed straight towards the surface. When I have mobilized the masses, we will use it to rapidly launch and take them by surprise!
+MC: This.. goes straight to the surface?
 // camera shifts towards the tunnel upwards and things get kinda blurry/mystical
-SP3: Yes! But this world is very deep under, it would take almost a full season to swim up there.
+SP3: Yes! But this world is very deep under, it would take almost a full season just swimming up there. Hence the launcher.
 MC: Huh...
 // earthquake starts to happen
-SP3: Huh. That's not good.
+SP3: That's not good.
 MC: What is going on?!
 SP3: This happens sometimes. We should, um, leave. In case of a cave-in.
 // HAN COMMENT: again if we go with the trap idea the trap failing could be mentioned here. Like sp3 would say the trap are meant for this kind of situations.
@@ -682,11 +914,19 @@ SP3: That's a problem. Well, we can go into the other room. It should be sturdie
 SP3: Okay. Follow me!
 -> END
 
+// TO-DO: If we're going with trap idea, then maybe SP3 doesn't untie MC until  right before the earthquake.
+// or maybe in the middle/after the first showing off something. i want it to feel like MC wants to be there, at some point
+// maybe each time u can decide whether to remain tied up? lol
+
 == SP3archives1 ==
 // SP3 seals the entrance
 MC: ..Is this really much better?
-SP3: I think so. The last time this happened, there weren't any rocks falling down here.
-// pause
+SP3: Well, the last time this happened, there weren't any rocks falling down here.
+~pause(2)
+// there's a few rocks that fall
+SP3: Those are just pebbles.
+MC: ...
+~pause(2)
 // the earthquake is less loud
 MC: And this phenomenon... It has been happening a lot recently?
 SP3: Yes, more frequently. One wonders...
@@ -696,36 +936,43 @@ MC: Oh no...
 SP3: GAH! We must exit at once and inform everyone! We must launch ASAP!
 MC: Maybe we should wait for the shaking to stop..
 SP3: Right.
-// pause
+~ pause(4)
 MC: So.. this room...
 SP3: Pay it no mind.
 MC: Huh? Why not?
 SP3: It's just a silly project of mine. Nothing to do with the mission.
-MC: It.. looks interesting.
-SP3: Do you really wish to know?
-MC: Sure. We don't have much else to do.
-// pause
-SP3: I've been... archiving.
+MC: It looks.. interesting. I'm curious about it.
+~pause(2)
+MC: It's not like we have much else to do. Unless you want to...
+SP3: AGH!! No! I know what you're about to say.
+MC: Do you?
+SP3: Yes. And I want no part in that. Fine. I'll tell you. 
+~pause(2)
+I've been archiving.
 MC: Archiving?
-SP3: Yes. So far, the way we, people of the sea, have kept our history has been solely through oral memory. 
-There's the coralnet, of course, but its memory is limited and they, too, die.
-So... when we die, our memories die with us, and now, with so many of us gone, a lot of it is already permanently lost.
-MC: Why is that a problem? We've never needed to... record
-SP3: Well, look at the aliens, as an example. How could they come up with such advanced technology? A single person over a single lifetime couldn't have come up with all of it.
-I suspect that they had a way of recording -- the symbols I showed you earlier -- that allowed them to transmit over long periods of time...
-...can you imagine? Between people 10, 20 generations apart, who were never alive at the same time! 
+SP3: Yes. 
+So far, the way we, people of the sea, have kept our history has been solely through oral memory. 
+There's the coralnet of course, but its memory is limited and they, too, die.
+So... when we die, our memories die with us. And now, with so many of us gone, a lot of has already been permanently lost.
+MC: Why is that a problem? We've been doing fine so far.
+SP3: Well, look at the aliens, for example. How could they come up with such advanced technology? A single person over a single lifetime couldn't have come up with all of it.
+It's the "language" system I showed you earlier.
+Can you imagine? It must have allowed them to transmit information between people 10, 20 generations apart! Who were never alive at the same time! 
 If they could build upon each others' knowledge, no wonder they came up with such wonderful technology!
 // ISABELLE COMMENT: a beautiful way of looking at archives
 MC: Wonderful..?
-SP3: I mean, DEMONIC! But also, highly sophisticated, I must admit. And, I mean, also...
+SP3: I mean, DEMONIC! But also, highly sophisticated. I must admit. And, I mean, also...
 MC: Yes?
-SP3: I think.. it's nice to have some sort of way to remember those who left us. Even after they've been brainwashed. Even after we ourselves are gone.
+SP3: I think.. it's also perhaps not an awfully terrible idea to have some sort of way to remember those who left us...
+...even after they've been brainwashed, even after we ourselves are gone.
 MC: So, this room..?
-SP3: Taking inspiration from the aliens' symbols, I came up with a system to record information, and I've been transcribing everything I could about different brethren who have left for the surface.
+SP3: Simply speaking, I took inspiration from the aliens' symbols, and I came up with a system to record information...
+... which I used to transcribe everything I could about different brethren we've lost to the surface.
 MC: Ah...
 SP3: I can... transmit the knowledge, so that you know how to read it.
 // telepathy
-SP3: There you go. Now you can go up to a transcription, and press A.
+~ pause(2)
+SP3: There you go. Now try going up to a transcription and pressing "X".
 // at some point during the convo the earthquake subsides
 -> END
 
@@ -736,63 +983,107 @@ SP3: There you go. Now you can go up to a transcription, and press A.
     // one of them is the Ex
   
 VAR talkedAboutEntanglementPositively=false
+VAR mcName=""
 
 == SP3archives2 ==
+->npcStart3->
 MC: So...
 You gave them names.
 SP3: ...Yes. Another alien invention.
 I'm ashamed to admit it, but it is useful. Much more practical way to refer to a specific person -- and remember them by -- than "that one".
 MC: I..
-+   [...also have a name.]
-    MC: I also have a name.
-    SP3: Oh?
-    MC: It's...
-    //MC tells their name 
-    SP3: That's... nice.
-    // HAN COMMENT: its more natural to me if sp3 is surprised and ask why here
-    MC: Thanks. I don't know. I haven't used it since... the Drought.
-    SP3: I think it's okay to have one. If you'd like. Not everything that they create is necessarily... bad.
-    MC: Yeah. Maybe. 
-    Do you have one?
-    SP3: I haven't come up with one but... I'm thinking about it.
-    // HAN COMMENT: what if mc comes up with sp3's name here, using the same system
-    // pause
-+   [...think that's nice.]
+~loadString("mcName")
+{ 
+- mcName!="":
+    ->nameAside->
+-else:
     MC: It makes sense. I think.
     SP3: Yes...
-    // pause
-- MC: I feel...
+}
+- ~pause(2)
+MC: But this.. transcription.
+SP3: What about it?
+MC: I can see it's useful. But it also feels sort of.. hollow, or cold.
+MC: It's odd, to feel the words and the meaning, but without a voice.
+SP3: It is a different feeling, yes.
+~ pause(2)
+MC: I feel...
 SP3: Yes, me too.
 MC: But... we shouldn't.
 SP3: No.
-// pause 
-MC: Do you think it's always... bad?
+~pause(2)
+MC: Do you think it's always bad?
 SP3: Well, certainly there are instances of those who have engaged in it and not further transformed, but there are really too many unknown factors to do it safely.
-// pause 
+~pause(2)
 SP3: I think.
 MC: So you've never --
 SP3: I have.
 But I'm sure that someone like you --
 MC: What does that mean?
 SP3: What?
-MC: "Someone like you". You keep saying that. What is it about me? Do you think I'm beneath you or something?
-SP3: N–no.. I just mean.. Someone more experienced.
+MC: I don't know. "Someone like you". You keep saying that. 
+What is it about me? Do you think I'm beneath you or something?
+SP3: N–no.. I just mean.. someone.. more experienced.
 MC: Oh. I see.
-SP3: Which.. I mean, I don't judge you for having engaged, in the past.
-// pause 
+SP3: Which.. doesn't necessarily mean that I judge you for having engaged, in the past.
+I don't.
+~pause(2)
 SP3: I'm sure you've done lots of things I wouldn't even... I couldn't even imagine.
-MC: Right.
-// pause
+~pause(2)
 MC: So... There is this thing..
 SP3: Yes?
-MC: I've done it a few times... It's not really entanglement.. But it feels nice.. in a way it's even better?
-// pause 
+MC: I've done it a few times, and it's not really entanglement...
+But it feels nice. In a way... it's even better?
+~pause(2)
 Maybe we can try it together? It doesn't have to be anything else. Just some.. cuddling. 
-SP3: Do you really..
+SP3: Do you really...
 MC: No organs. And you can keep your tangle preventer on.
-SP3: Okay.. sure. Let's try it.
+SP3: Okay... Alright. Let's try it then.
+I'm curious.
 MC: Okay.
+-> npcEnd ->
 -> END
+= nameAside
++   [...also have a name.]
+    MC: I also have a name.
+    SP3: Oh?
+    MC: It's...
+    MC: "{mcName}".
+    SP3: Why do you.. or how did you decide to get one?
+    // HAN COMMENT: its more natural to me if sp3 is surprised and ask why here
+    MC: I don't know. It was Enkidu's idea. 
+    They said they liked to hear others say it.
+    SP3: {mcName}.
+    Is that nice?
+    ++  [Yes.]
+        MC: ...Yes. But.. I haven't used it since the Great Drought.
+    ++  [No.]
+        MC: Um.. Maybe it still doesn't fully feel like "me".
+        MC: But I haven't used it since the Great Drought.
+    ++  [Unsure.]
+        MC: I'm.. not sure. It's kind of weird to hear it again.
+        MC: I haven't used it since the Great Drought.
+    -- SP3: I think.. it is nice. {mcName}.
+    MC: Thanks.
+    SP3: I think it's okay to have one. And it's useful. Not everything from the surface is necessarily... contaminated.
+    MC: Yes. Maybe. 
+    Do you have one?
+    SP3: I haven't come up with one but... I'm thinking about it.
+    // HAN COMMENT: what if mc comes up with sp3's name here, using the same system
+    ~pause(2)
+    MC: What if..
+    ++  [I name you?]
+        MC: What if I gave you one?
+        ~pause(2)
+        NPC: No thank you. I would rather wait to come up with one myself.
+        MC: Oh, okay. No worries.
+    ++  [Nevermind.]
+        MC: Nevermind.
++   [...think that's nice.]
+    MC: It makes sense. I think.
+    SP3: Yes...
+    // pause
+-->->
 
 == SP3cuddle ==
 // MC and SP3 are touching each other at the same time
@@ -803,25 +1094,31 @@ MC: It's good
 // pause 
 SP3: It's strange.. this feeling.
 MC: What feeling?
-SP3: This is actually.. the first time I've been able to share my work without being made fun of.
+SP3: This was actually.. the first time I've been able to share my work without being made fun of.
 Well. You did make fun of me.
-// ISABELLE COMMENT: laughed a little
 MC: I'm sorry...
 SP3: ...
-MC: I think...
+SP3: Still, it feels comforting, even if I'm not entirely sure about your intentions.
+...Ah! My speech is.. less inhibited than usual. How odd. Is this a byproduct of this.. cuddling?
+MC: I... I don't know. I've never thought of it that way.
+Do you need to stop..?
+SP3: No.
+MC: Okay.
+~pause(2)
+MC: Well, for what it's worth, I do think...
 +   [Your work matters.]
     MC: Maybe people don't see it now, but what you're doing really matters.
     I think it's important to keep the memory of those who are gone alive. 
     SP3: ...
-    It's nice to hear someone recognize that.
-    Do you have anything like that? Something that you do that feels like it matters?
-    MC: ...
-    I-- I don't know. It's been kind of.. weird...
+    It's comforting to hear someone recognize that.
+    Do you have any sort of thing like that? Something that you do that feels... important?
+    ~pause(2)
+    MC: I-- I don't know. It's been kind of.. weird...
 +   [It's okay to care.]
     MC: It's okay to have something that you care about so much, that cannot be.. contained.
     I think... 
     I think I know what that's like.
-    SP3: What do you know about it?
+    SP3: How so?
 +   [We're the same.]
     MC: I think you and I are similar.
     We're both... against current. So I think you're not the only one feeling this way.
@@ -829,44 +1126,47 @@ MC: I think...
     MC: ...
 - MC: There was... this person.
 MC: That I really cared about... We really.. or.. I think I really loved them.
-And then they left for the surface. And I feel like I haven't really been able to.. care about anything else, since.
+MC: Whatever.. haha. Whatever that means.
+SP3: What's funny?
+MC: I don't know.
+Anyway. They left for the surface. And it's felt like I haven't really been able to care about anything else, since.
 And it's been so many cycles. And I just can't get them out my mind.
 SP3: I think that's different.
 MC: What?
 SP3: I'm doing all this for the survival of our species. You're speaking of a lover spurn.
-// ISABELLE COMMENT: brutal
 // MC removes hand
 MC: ...
 SP3: You're pathetic.
 MC: .....
 +   [You're pathetic.]
-    MC: You're the one who's pathetic. Reclusing here in your little hideout.
-    MC: I feel like you know, deep inside your heart, that none of this seahorseshit is true, and that you just want an excuse to feel superior over everyone else.
-    // ISABELLE COMMENT: seahorseshit is funny
+    MC: You're the one who's pathetic. Hiding away here in your tiny hole.
+    MC: I think you know, deep inside your heart, that none of this seahorseshit is true.
+    I think you just want an excuse to feel superior over everyone else.
     SP3: That's not true.
-    This matters. It's real. Open. Your. EYES.
-    // pause 
-    MC: I didn't mean to --
-    SP3: I'm sorry for calling you pathetic.
+    This matters. It's real. IT'S REAL!!
+    ~pause(2)
+    MC: I didn't mean to -- #speed:fast #ambient #time:0.5
+    SP3: I'm sorry for calling you pathetic. # time:2 # notambient
     If you still wish to do so, you can tell me more about your.. ex-lover.
     MC: I don't... I don't want to talk about them anymore.
-    I feel like they're all that's been on my mind, lately, so I.. well... actually.. them, and the entanglement.
+    I feel like they're all that's been on my mind, lately, so I.. well... actually..
+    Them, and the entanglement.
 +   [Fuck you.]
     MC: Fuck you. I wasn't..
     Of course I'm not saying we're the exact same. 
     I was just trying to relate to your feelings and open up as well. You don't have to be so fucking dismissive about it.
     You're not better than me just because.. 
-    ...
-    // pause
+    ~pause(4)
     SP3: I apologize.
-    If you still wish to do so, you can tell me more about your.. ex-lover.
+    If you still wish to do so, you can tell me more about your.. ex-lover. I didn't mean to... be so abrasive.
     MC: I don't... I don't want to talk about them anymore.
-    MC: I feel like they're all that's been on my mind, lately, so I.. well... actually.. them, and the entanglement.
+    MC: I feel like they're all that's been on my mind, lately, so I.. well... actually.. 
+    Them, and the entanglement.
 +   [You're right.]
     MC: You're right. I really am. I...
     I don't know how to... how.. how to NOT BE LIKE THIS ANYMORE!!!
     MC: IT SUCKS!!!!
-    // pause
+    ~pause(2)
     SP3: Have you...
     Have you tried anything doing anything to... stop feeling this way?
     MC: The entanglement.
@@ -875,95 +1175,107 @@ MC: .....
 I really miss it.
 SP3: ...
 MC: Which, I know it's bad, but it just felt.. so.. so...
-Just, like, nothing else.
+~pause(4)
 // HAN COMMENT: What if there is less complete scentence and more "..." back and forth
-SP3: Did it.. make things better for you, though?
+SP3: Did it make things better for you, though?
 +   [Yes.]
     MC: It.. helped.
     At least, when I did it, I didn't think of them.
-    // pause 
-    For.. some of it, at least.
+    ~pause(2)
+    For some of it, at least.
     But those moments were still good. Better than anything else.
     ~ talkedAboutEntanglementPositively=true
 +   [No.]
-    MC: It made things worse. Now I just have a second subject of obsession.
-    And doing it with others just made me feel lonelier.
+    MC: It made things worse. 
+    Now I just have a second subject of obsession.
+    And doing it with others just made me lonelier.
 +   [I don't know.]
     MC: I don't know. Maybe. Maybe not.
     In some ways I wish I never even found out about it.
 - SP3: What about.. have you tried meeting other people? In contexts outside of entanglement?
 MC: I.. I have, and there were some nice people, but..
-I feel like.. the entanglement kind of... it ends up happening, and then it kind of makes things feel weird and then..
-I don't know. I can't help myself. Or maybe.. maybe I just can't connect with other people anymore.
-// pause 
+I feel like.. the entanglement, it kind of... it ends up happening, and then it makes things feel weird and then..
+I don't know. I can't help myself. Or maybe.. maybe I can no longer connect with other people.
+~pause(2)
 SP3: I also feel that way.
-// pause
+~pause(2)
 Still, I'm somewhat jealous.
 MC: What do you mean?
 { talkedAboutEntanglementPositively:
-    SP3: I only really entangled a couple times. And it wasn't.. as good as you describe it.
-    SP3: But now, we both know the truth about it.
+    SP3: I only really entangled a couple times. And it wasn't.. as good as you described it.
+    SP3: But now we both know the truth about it.
 - else:
     SP3: I only really entangled a couple times. At least, you got to enjoy it a few more times, before..
-    SP3: Well, now we both know the truth about it.
+    SP3: Well. Now we both know the truth about it.
 }
 MC: Right.
-// PAUSE
+~pause(2)
 SP3: Can I show you something?
 MC: Sure.
 // SP3's bra slips off, revealing nipples
-// ISABELLE COMMENT: whoa nipple time
 MC: ..how long have you had these?
 SP3: A few seasons. 
 MC: What are they, anyway?
-SP3: I'm not entirely sure. But I've seen others grow these. And soon enough, they would move to the surface.
+SP3: I'm not entirely sure. But I've seen others grow these. And soon enough...
+...they would move to the surface.
+~pause(2)
 I.. I feel silly. I'm always advocating to fight back against the aliens, but I may be the most.. compromised of us all.
+The test I gave you, earlier? I tried it on myself. And I.. I...
+~pause(2)
+It's not infallible, anyway. I have to work on it further. It's difficult to know if it works without a control group. But still...
 I worry.
+~pause(2)
 MC: I think..
 +   [Change is ok.]
-    MC: I think maybe.. Maybe it's just a proof that you're changing, and it doesn't have to be bad?
-    MC: Change always happens, one way or another. It doesn't necessarily mean you're going to the surface.
-    SP3: I don't know about that..
-    MC: Well, maybe you just have to believe it nevertheless. Otherwise..
+    MC: I think maybe, maybe it's just a proof that you're changing, and... it doesn't have to be bad?
+    MC: Change always happens, one way or another. It doesn't necessarily mean you're meant for the surface.
+    Do you... feel the craving?
+    SP3: No. I.. don't think so. But...
+    SP3: I don't know.
+    MC: Well, maybe you just have to believe that you don't, nevertheless. Otherwise..
     SP3: ...
 +   [It looks good.]
     MC: I think it kind of looks nice on you.
     SP3: What?
     MC: It's cute.
-    // pause 
     SP3: Do you really think so?
 +   [Maybe it'll stop.]
     MC: Maybe it'll just stop there.
     SP3: ...
     MC: I mean, we still don't know anything about it, right? And you said it's been a few seasons, already.
-    MC: Maybe it'll even fall off eventually. Maybe you just have to continue being careful and.. stop engaging in..
-    SP3: Perhaps.
-    // PAUSE
-- MC: Wait, do you hear that?
+    MC: Maybe it'll even fall off, eventually! Maybe you just have to continue being careful and.. continue not engaging.. in..
+- ~pause(2)
+MC: Wait, do you hear that?
 -> END
 
 == SP3afterCuddle ==
+-> npcStart3 ->
 MC: It sounds like..
-// pause
+~pause(2)
 MC: They shouldn't be doing it.
 SP3: Yet they do.
-MC: You mean..
-SP3: You know everyone still does it, right? I may be an outcast, but I'm not that oblivious. It always happens right outside my cave, too.
+MC: I'm... kind of surprised.
+SP3: You know... that everyone still does it, right? 
+I may be an outcast, but I'm not that oblivious. It always happens right outside my cave, too.
 MC: ...huh.
 I really thought..
 What about the tangle preventers? Most people wear those.
 SP3: It makes them feel safe, I suppose.
-// pause 
+~pause(2)
+SP3: But it's not difficult to take off. You just have to..
+~pause(2)
 MC: We've been here a while.
 SP3: We should wait for them to finish. Before coming out.
-// pause
+It would be awkward otherwise.
+~pause(2)
 SP3: It really sounds..
 MC: It's beautiful.
 SP3: Yes.
-// pause 
+~pause(4)
 // they move towards each other
 MC: We shouldn't --
 // SP3's preventer comes off
+-> npcEnd ->
 -> END
 
 // main act happens
@@ -972,17 +1284,22 @@ MC: We shouldn't --
     
 // harmonize to talk, SP3 responds
 == SP3postEntanglement ==
+-> npcStart3 ->
 MC: So.. maybe we can.. do this again sometime.
 Or maybe not.
-// pause 
-MC: What's wrong?
+~pause(2)
+But I'm starting to think, maybe it's not necessarily always bad to entangle. This time, it actually kind of felt...
+I don't know, haha. Right? I'm just thinking out loud.
+~pause(2)
+MC: ...What's wrong?
 SP3: I-- m--.... po---- 
 MC: What?
 SP3: O-- - -- ------e -e-----
 MC: I don't receive you very well.. Is everything okay?
-// pause
+~pause(2)
 // an earthquake starts, much more fierce than the last
 MC: Ah!
+-> npcEnd ->
 -> END
 
 // MC folds in on themselves,
@@ -996,6 +1313,15 @@ MC: Ah!
         
 // evnetually people stop flooding in, and current starts pulling swimmer towards edge.
     // virgin is there waiting for you, and you swim together back to world 1. there's barely anyone else.
+    
+== virgin2 ==
+-> npcStart3 ->
+MC: Everyone...... just.. again...
+NPC: Are you okay?
+~pause(4)
+NPC: It's time to migrate.
+-> npcEnd ->
+-> END
     
 // END OF CHAPTER 3
 
@@ -1250,14 +1576,7 @@ NPC: Oh. Really? After everything we just talked about?
 NPC: Well. I still hope for you to be careful.
 I don't want you getting hurt anymore.
 MC: Okay then.
-    // virgin judges everyone for being panicky. somehow even in entanglement-less world they're still above everyone. they're not wearing a chastity cage.
-    // MC is sad because they were abandoned by everyone
-    // why weren't they woken?
-    // "you need a sense of purpose"
-    // what does that even mean? shouldn't we just go with the flow?
-    // virign: im beginning to think that that's not unsustainable
-    
-    // NOT FINISHED
+
 - ->->
 
 // + can the protag change in some way? maybe become more vocal about wants or ask more questions
