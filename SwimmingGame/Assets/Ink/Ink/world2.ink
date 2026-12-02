@@ -205,6 +205,7 @@ MC: Oh.
 ~ metEnkidu=true
 ~ changeStartKnot("EnkiduAtParty1_1")
 ~ switchObject("Roadblock 1",false)
+~ overrideRotationWithSpeed("Roadblock 1",1.5)
 -> npcEnd ->
 -> END
 //ISABELLE possibility-MC shares slang they know from the surface but it's wrong or they get embarassed?
@@ -258,6 +259,7 @@ Enkidu: You are still not dancing!
     ~enkiduAttraction=-1
 ~changeStartKnot("EnkiduAtParty4")
 ~ switchObject("Roadblock 2",false)
+~ overrideRotationWithSpeed("Roadblock 2",1.5)
 -> npcEnd ->
 -> END
 
@@ -268,12 +270,12 @@ Enkidu: You are still not dancing!
 ~continueSinging()
 ~ setFMODGlobalParameter("npcSingingVolume",0.8)
 {
-- enkiduAttraction=-1:
+- enkiduAttraction==-1:
     MC: Sorry about earlier...
     Enkidu: That's okay! You must be overwhelmed!
     MC: Y... yes.
     ~enkiduAttraction=1
-- enkiduAttraction=1:
+- enkiduAttraction==1:
     ~enkiduAttraction=2
 }
 MC: So... About your whole "name" thing --
@@ -340,7 +342,7 @@ Enkidu: Meet me later! I want to be alone with you.
 +   [Okay.]
     MC: O--okay! #speed: fast
     Enkidu: You'll know where to find me!
-    { gotInvitedByEnkidu=false:
+    { gotInvitedByEnkidu==false:
         ~enkiduAttraction+=1
     }
     ~gotInvitedByEnkidu=true
@@ -356,7 +358,7 @@ Enkidu: Meet me later! I want to be alone with you.
 -> npcEnd ->
 -> END
 
-=== EnkiduAtParty7 === // Room 7
+=== EnkiduAtParty8 === // Room 7
 # color: 2A3B5A
 # outline: FFF383
 -> npcStart2 ->
