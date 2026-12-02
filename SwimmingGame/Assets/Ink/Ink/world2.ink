@@ -205,6 +205,7 @@ MC: Oh.
 ~ metEnkidu=true
 ~ changeStartKnot("EnkiduAtParty1_1")
 ~ switchObject("Roadblock 1",false)
+~ switchObject("Lit Crystals - Room 3",false)
 ~ overrideRotationWithSpeed("Roadblock 1",1.5)
 -> npcEnd ->
 -> END
