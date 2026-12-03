@@ -46,6 +46,7 @@ MC: I.. yeah, I...
 ~pause(2)
 MC: Maybe eventually I'll join you! When I'm ready.
 ~pause(2)
+// HAN comment: can this be more up to player's interpretation/be more vague?
 NPC: I don't think the surface is for you.
 MC: How can you be sure?
 NPC: It's okay.

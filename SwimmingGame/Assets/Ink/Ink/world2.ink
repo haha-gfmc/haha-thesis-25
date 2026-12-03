@@ -28,7 +28,9 @@ NPC: Friend.
 }
 - -> npcEnd ->
 ~ switchObject("Roadblock 5",false)
+~ switchObject("Lit Crystals - Room 7",true)
 ~changeDesire("<br>Find <br>Enkidu.")
+~ overrideRotationWithSpeed("Entrance GameObject",1.25)
 -> END
 =chat 
 Care for a chat?
@@ -205,8 +207,8 @@ MC: Oh.
 ~ metEnkidu=true
 ~ changeStartKnot("EnkiduAtParty1_1")
 ~ switchObject("Roadblock 1",false)
-~ switchObject("Lit Crystals - Room 3",false)
-~ overrideRotationWithSpeed("Roadblock 1",1.5)
+~ switchObject("Lit Crystals - Room 3",true)
+~ overrideRotationWithSpeed("Roadblock 1",1.25)
 -> npcEnd ->
 -> END
 //ISABELLE possibility-MC shares slang they know from the surface but it's wrong or they get embarassed?
@@ -258,9 +260,9 @@ Enkidu: You are still not dancing!
     MC: Leave me alone!
     Enkidu: Okay!
     ~enkiduAttraction=-1
-~changeStartKnot("EnkiduAtParty4")
+- ~changeStartKnot("EnkiduAtParty4")
 ~ switchObject("Roadblock 2",false)
-~ overrideRotationWithSpeed("Roadblock 2",1.5)
+~ switchObject("Lit Crystals - Room 5",true)
 -> npcEnd ->
 -> END
 
@@ -283,6 +285,7 @@ MC: So... About your whole "name" thing --
 Enkidu: Are you seriously trying to have a conversation with me right now??
 MC: Yes?
 Enkidu: Dance! Now!
+~ overrideRotationWithSpeed("Roadblock 2",1)
 ~changeStartKnot("EnkiduAtParty3")
 -> npcEnd ->
 -> END
@@ -298,6 +301,7 @@ MC: What?
 Enkidu: That's you! That's what you look like!
 MC: ...
 ~changeStartKnot("EnkiduAtParty6")
+~ overrideRotationWithSpeed("Roadblock 3",1)
 -> npcEnd ->
 -> END
 
@@ -325,7 +329,7 @@ Enkidu: I like your style!
         ~enkiduAttraction-=1
     }
     ~heardEnkiduCompliment=true
-~changeStartKnot("EnkiduAtParty5")
+- ~changeStartKnot("EnkiduAtParty5")
 ~ switchObject("Roadblock 3",false)
 -> npcEnd ->
 -> END
@@ -355,6 +359,8 @@ Enkidu: Meet me later! I want to be alone with you.
     Enkidu: I guess I misread the vibes. Sorry!
     ~enkiduAttraction-=1
 - ~ switchObject("Roadblock 4",false)
+~ switchObject("Dead Coral - Room 7",false)
+~ switchObject("Live Coral - Room 7",true)
 ~changeStartKnot("EnkiduAtParty8")
 -> npcEnd ->
 -> END
@@ -370,15 +376,15 @@ MC: Where will you be, anyway?
 - enkiduAttraction<=-2:
     Enkidu: What's with the attitude?
     It looks like you're not really enjoying yourself, anyway. You should go outside.
-    // move camera to show outside.
+    ~ overrideRotationWithSpeed("Roadblock 4",1.25)
 - enkiduAttraction<=0:
     Enkidu: Hmm... You can find out for yourself!
     Enkidu: But maybe you need to cool off first! Check out the outdoor patio!
-    // move camera to show outside.
+    ~ overrideRotationWithSpeed("Roadblock 4",1.25)
 - else:
     Enkidu: Follow your heart!
     Enkidu: But if you need a breather, you can go outside for a bit! Then follow your heart.
-    // move camera to show outside.
+    ~ overrideRotationWithSpeed("Roadblock 4",1.25)
 }
 -> npcEnd ->
 -> END
