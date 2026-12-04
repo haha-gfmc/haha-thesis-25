@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: afc35d1d226ee3a4998d79b697fd4793
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Snapshots/Snapshot_DemoScene.asset
+  uploadId: 1059438

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 839ae1e4c3e3fbf4ab4393ad6d439bdc
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Snapshots/Snapshot_SkySphereDay.asset
+  uploadId: 1059438

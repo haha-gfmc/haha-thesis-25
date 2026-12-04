@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 905acf1549a6d3f47b7b47341474254d
+AssemblyDefinitionImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Scripts/Editor/PolyPaint.Editor.asmdef
+  uploadId: 1059438

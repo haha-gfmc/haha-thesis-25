@@ -1,0 +1,673 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements"
+         xsi="http://www.w3.org/2001/XMLSchema-instance" engine="UnityEngine.UIElements" editor="UnityEditor.UIElements"
+         noNamespaceSchemaLocation="../../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="True">
+    <ui:VisualElement name="top" style="flex-grow: 1; position: absolute; width: 100%;">
+        <ui:VisualElement name="status-section" picking-mode="Ignore"
+                          style="flex-grow: 1; background-color: rgba(255, 0, 0, 0.39); position: relative; flex-direction: column; top: 0; left: 0; align-items: stretch; justify-content: space-around; width: 100%; padding-left: 10px; padding-right: 10px; padding-top: 10px; padding-bottom: 10px;">
+            <ui:VisualElement name="brush" picking-mode="Ignore"
+                              style="flex-grow: 1; flex-direction: row; flex-wrap: wrap;">
+                <ui:Label text="Label" display-tooltip-when-elided="false" name="status" picking-mode="Ignore"
+                          enable-rich-text="false"
+                          style="-unity-text-align: middle-left; flex-grow: 1; -unity-font-style: bold;"/>
+                <ui:Button text="Rate this Asset!" display-tooltip-when-elided="false" name="btn-review"
+                           style="padding-left: 10px; padding-right: 10px; background-color: rgb(20, 141, 131);"/>
+                <ui:Button text="Start Brush" display-tooltip-when-elided="false" name="start-brush"
+                           style="padding-left: 10px; padding-right: 10px;"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="status-physics-section" picking-mode="Ignore"
+                          style="flex-grow: 1; background-color: rgba(102, 255, 0, 0.39); position: relative; flex-direction: row; align-items: stretch; justify-content: space-around; width: 100%; padding-left: 10px; padding-right: 10px; padding-top: 10px; padding-bottom: 10px; align-self: center; align-content: flex-start; flex-wrap: wrap;">
+            <ui:Label text="Physics Is Running" display-tooltip-when-elided="false" name="status" picking-mode="Ignore"
+                      enable-rich-text="false"
+                      style="-unity-text-align: middle-left; flex-grow: 1; -unity-font-style: bold;"/>
+            <ui:Button text="Stop Physics" display-tooltip-when-elided="false" name="stop-physics-button"
+                       style="padding-left: 10px; padding-right: 10px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="warnings-section" style="flex-grow: 0; background-color: rgb(133, 116, 34);">
+            <ui:VisualElement name="warnings-holder" style="flex-grow: 1;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:ScrollView name="main-scroll" style="margin-top: 171px; margin-bottom: 36px;">
+        <ui:VisualElement name="top-menu" picking-mode="Ignore"
+                          style="flex-direction: row; align-items: stretch; margin-top: 4px; margin-bottom: 0;">
+            <ui:Button text="✎ &lt;b&gt;Paint&lt;/b&gt;" display-tooltip-when-elided="false" name="paint-mode-button"
+                       tooltip="Switch to Paint Mode.&#10;&#10;Shortcuts: U (Multi), P (Precision)"
+                       style="flex-grow: 1; flex-basis: 0; font-size: 12px; -unity-font-style: normal; height: 22px; margin-top: 0; margin-bottom: 0; margin-left: 0; margin-right: 0; padding-top: 0; padding-bottom: 0; border-top-left-radius: 3px; border-bottom-left-radius: 3px; border-top-right-radius: 0; border-bottom-right-radius: 0; border-top-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-right-width: 1px; border-left-color: rgba(0, 0, 0, 0.4); border-right-color: rgba(0, 0, 0, 0.4); border-top-color: rgba(0, 0, 0, 0.4); border-bottom-color: rgba(0, 0, 0, 0.4);"/>
+            <ui:Button text="⌫ &lt;b&gt;Erase&lt;/b&gt;" display-tooltip-when-elided="false" name="erase-mode-button"
+                       tooltip="Switch to Erase Mode.&#10;&#10;Shortcuts: B (toggle), I (direct)"
+                       style="flex-grow: 1; flex-basis: 0; font-size: 12px; height: 22px; margin-top: 0; margin-bottom: 0; margin-left: -1px; margin-right: 0; padding-top: 0; padding-bottom: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; border-top-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-right-width: 1px; border-left-color: rgba(0, 0, 0, 0.4); border-right-color: rgba(0, 0, 0, 0.4); border-top-color: rgba(0, 0, 0, 0.4); border-bottom-color: rgba(0, 0, 0, 0.4);"/>
+            <ui:Button text="✥ &lt;b&gt;Edit&lt;/b&gt;" display-tooltip-when-elided="false" name="edit-mode-button"
+                       tooltip="Switch to Edit Mode. Edits already-placed objects, realigning them with the ground. Shortcut: O (direct)"
+                       style="flex-grow: 1; flex-basis: 0; font-size: 12px; height: 22px; margin-top: 0; margin-bottom: 0; margin-left: -1px; margin-right: 0; padding-top: 0; padding-bottom: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; border-top-right-radius: 3px; border-bottom-right-radius: 3px; border-top-width: 1px; border-bottom-width: 1px; border-left-width: 1px; border-right-width: 1px; border-left-color: rgba(0, 0, 0, 0.4); border-right-color: rgba(0, 0, 0, 0.4); border-top-color: rgba(0, 0, 0, 0.4); border-bottom-color: rgba(0, 0, 0, 0.4);"/>
+        </ui:VisualElement>
+        <ui:Foldout name="erase-mode" text="&lt;b&gt;Erase&lt;/b&gt;"
+                    style="flex-grow: 1; margin-top: 0; margin-bottom: 10px;">
+            <uie:LayerMaskField label="Eraser Layer Mask" name="erase-mask" value="-1"
+                                tooltip="Will only delete objects that are inside this layer mask"/>
+            <uie:MaskField label="Eraser Tag Mask" name="eraser-tag-mask" value="1"
+                           tooltip="Will only delete objects that are inside this tag mask"/>
+            <ui:Slider picking-mode="Ignore" label="Eraser Radius" value="2" high-value="15" name="eraser-radius-slider"
+                       low-value="0.1" show-input-field="true"
+                       tooltip="Eraser Radius: size of the area where prefabs are removed. Larger erases more."/>
+            <ui:Slider picking-mode="Ignore" label="Erase Clipping" value=".99" high-value=".99"
+                       name="eraser-radius-clipping-slider" low-value="0.01" show-input-field="true"/>
+            <ui:Slider picking-mode="Ignore" label="Delete Chance" value="1" high-value="1"
+                       name="eraser-delete-chance-slider" low-value="0" show-input-field="true"
+                       tooltip="Chance each object inside the circle is deleted. 1 = always (default), 0 = never."/>
+            <ui:VisualElement name="erase-with-physics-section" picking-mode="Ignore"
+                              style="flex-grow: 1; margin-top: 10px; border-top-width: 1px; border-top-color: rgba(255, 255, 255, 0.12); padding-top: 8px;">
+                <ui:Toggle label="Erase With Physics" name="erase-with-physics-toggle"
+                           tooltip="Manual control over delete-with-physics. Simulates matching Prefab Brush objects so they settle before erasing."/>
+                <ui:VisualElement name="erase-with-physics-fields" picking-mode="Ignore" style="flex-grow: 1;">
+                    <uie:LayerMaskField label="Physics Layer Mask" name="erase-physics-layer-mask" value="-1"
+                                        tooltip="Only apply physics to objects within this layer mask."/>
+                    <uie:MaskField label="Physics Tag Mask" name="erase-physics-tag-mask" value="-1"
+                                   tooltip="Only apply physics to objects within this tag mask."/>
+                    <ui:Toggle label="Add Rigidbody And Collider To Existing Objects"
+                               name="erase-physics-add-components-toggle"
+                               tooltip="Adds a temporary Rigidbody and Collider to filtered objects for simulation, removed automatically afterward."/>
+                    <ui:Label
+                            text="Only objects placed with Prefab Brush (with the PrefabBrushObject component) are affected."
+                            enable-rich-text="false" picking-mode="Ignore"
+                            style="-unity-font-style: italic; white-space: normal; font-size: 10px; margin-top: 2px; margin-bottom: 6px; padding-left: 3px;"/>
+                    <ui:Button text="Start Physics" name="erase-physics-start-button"
+                               tooltip="Simulates physics on selected matching objects (or all if none selected). Click again to stop."/>
+                    <ui:Button text="Reset Transform" name="erase-physics-reset-button"
+                               tooltip="Stops simulation and returns objects to their transform from when Start Physics ran. Undoable."/>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label text="This will only erase objects placed with PrefabBrush" enable-rich-text="false"
+                      style="-unity-font-style: italic; margin-top: 5px;"/>
+        </ui:Foldout>
+        <ui:Foldout name="edit-mode" text="&lt;b&gt;Edit&lt;/b&gt;"
+                    style="flex-grow: 1; margin-top: 0; margin-bottom: 10px;">
+            <uie:LayerMaskField label="Editable Layer Mask" name="edit-mask" value="-1"
+                                tooltip="Will only edit objects that are inside this layer mask"/>
+            <uie:MaskField label="Editable Tag Mask" name="edit-tag-mask" value="-1"
+                           tooltip="Will only edit objects that have one of these tags"/>
+            <ui:Toggle label="Renderer Bounds Size Filter" name="edit-bounds-size-filter-toggle"
+                       tooltip="Only edits objects whose renderer bounds meet Min Bounds Size. Editable objects show red bounds."/>
+            <uie:FloatField label="Min Bounds Size" name="edit-bounds-size-filter-field" value="1"
+                            tooltip="Minimum renderer bounds size (largest dimension, world units). Smaller objects are not edited."/>
+            <ui:Slider picking-mode="Ignore" label="Edit Radius" value="2" high-value="15" name="edit-radius-slider"
+                       low-value="0.1" show-input-field="true"
+                       tooltip="Edit Radius: Adjusts the size of the area where placed objects will be edited."/>
+            <ui:Foldout name="edit-ground-foldout" text="&lt;b&gt;Ground Raycasting&lt;/b&gt;"
+                        view-data-key="pb-edit-ground-foldout" style="margin-top: 10px; margin-bottom: 5px;">
+                <ui:Toggle label="Align With Ground" name="edit-align-ground-toggle" value="true"
+                           tooltip="Realigns placed objects to the ground as the brush passes. Fixes floating or buried objects."/>
+                <uie:LayerMaskField label="Ground Layer" name="edit-ground-layer" value="-1"
+                                    tooltip="Layers treated as ground. Each object casts a vertical ray; its pivot lands there."/>
+                <ui:Toggle label="Rotate To Ground Normal" name="edit-align-normal-toggle"
+                           tooltip="Also rotates the object so its up axis matches the ground surface normal."/>
+                <uie:EnumField label="Offset Type" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                               name="edit-offset-type"
+                               tooltip="Offset applied after aligning to ground. Fixed: same every object. Random: between Min/Max."/>
+                <uie:Vector3Field label="Fixed Offset" name="edit-offset-fixed"/>
+                <uie:Vector3Field label="Max Offset" name="edit-offset-max"/>
+                <uie:Vector3Field label="Min Offset" name="edit-offset-min"/>
+            </ui:Foldout>
+            <ui:Foldout name="edit-transforms-foldout" text="&lt;b&gt;Transforms&lt;/b&gt;"
+                        view-data-key="pb-edit-transforms-foldout" style="margin-top: 10px; margin-bottom: 5px;">
+                <ui:VisualElement name="edit-move-section" picking-mode="Ignore">
+                    <ui:Toggle text=" Change Offset" name="edit-use-move-toggle"
+                               tooltip="Moves edited objects by the offset below. Applied once per object per brush stroke."/>
+                    <uie:EnumField label="Offset Type" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                                   name="edit-move-type"
+                                   tooltip="Fixed: same offset for every object. Random: a random offset between Min and Max."/>
+                    <uie:Vector3Field label="Fixed Offset" name="edit-move-fixed"/>
+                    <uie:Vector3Field label="Max Offset" name="edit-move-max"/>
+                    <uie:Vector3Field label="Min Offset" name="edit-move-min"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="edit-scale-section" picking-mode="Ignore" style="margin-top: 10px;">
+                    <ui:Toggle text=" Change Size" name="edit-use-scale-toggle"
+                               tooltip="Sets the local scale of edited objects. Applied once per object per brush stroke."/>
+                    <ui:Toggle label="Relative (Multiply)" name="edit-scale-relative-toggle"
+                               tooltip="Scale below multiplies the object&apos;s current scale instead of replacing it. Below 1 shrinks."/>
+                    <uie:EnumField label="Scale Type" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                                   name="edit-scale-type"
+                                   tooltip="Fixed: same scale for every object. Random: a random scale between Min and Max."/>
+                    <uie:Vector3Field label="Fixed Scale" name="edit-scale-fixed" value="1,1,1"/>
+                    <uie:Vector3Field label="Max Scale" name="edit-scale-max" value="1.2,1.2,1.2"/>
+                    <uie:Vector3Field label="Min Scale" name="edit-scale-min" value="0.8,0.8,0.8"/>
+                    <uie:Vector3Field label="Max Scale Uniform" name="edit-scale-max-uniform" value="1.2,1.2,1.2"/>
+                    <uie:Vector3Field label="Min Scale Uniform" name="edit-scale-min-uniform" value="0.8,0.8,0.8"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="edit-rotation-section" picking-mode="Ignore" style="margin-top: 10px;">
+                    <ui:Toggle text=" Rotate" name="edit-use-rotation-toggle"
+                               tooltip="Sets rotation (degrees) of edited objects, once per stroke. Try Random 0-360 on Y."/>
+                    <uie:EnumField label="Rotation Type"
+                                   type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                                   name="edit-rotation-type"
+                                   tooltip="Fixed: same rotation for every object. Random: a random rotation between Min and Max."/>
+                    <uie:Vector3Field label="Fixed Rotation" name="edit-rotation-fixed"/>
+                    <uie:Vector3Field label="Max Rotation" name="edit-rotation-max" value="0,360,0"/>
+                    <uie:Vector3Field label="Min Rotation" name="edit-rotation-min"/>
+                </ui:VisualElement>
+            </ui:Foldout>
+            <ui:Label text="This will only edit objects placed with PrefabBrush" enable-rich-text="false"
+                      style="-unity-font-style: italic; margin-top: 5px;"/>
+        </ui:Foldout>
+        <ui:VisualElement name="paint-mode" style="flex-grow: 1; display: flex;">
+            <ui:Foldout text="&lt;b&gt;Preset&lt;/b&gt;" name="template-section">
+                <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
+                    <ui:DropdownField label="Load Template" index="-1" name="select-template"
+                                      tooltip="Templates are auto loaded when you open the tool."
+                                      style="flex-grow: 1;"/>
+                    <ui:Button text="Reveal In Project" display-tooltip-when-elided="false" name="reveal-template"
+                               style="width: 120px;"/>
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row-reverse;">
+                    <ui:Button text="Save Template" display-tooltip-when-elided="false" name="save-template"
+                               style="width: 120px;"/>
+                </ui:VisualElement>
+                <ui:Foldout text="Quick Favorite Presets" name="preset-bar-foldout"
+                            view-data-key="pb-preset-bar-foldout" style="margin-top: 5px;">
+                    <ui:VisualElement name="preset-bar" picking-mode="Ignore"
+                                      style="flex-grow: 1; flex-direction: row; flex-wrap: wrap;"/>
+                </ui:Foldout>
+            </ui:Foldout>
+            <ui:VisualElement name="prefabs-section" picking-mode="Ignore" class="section"
+                              style="flex-grow: 1; margin-top: 15px; padding-left: 4px;">
+                <ui:VisualElement name="prefab-buttons" picking-mode="Ignore"
+                                  style="flex-grow: 1; align-items: center; flex-direction: row; justify-content: space-between;">
+                    <ui:Label text="Prefabs" picking-mode="Ignore" class="h1"
+                              style="font-size: 14px; -unity-font-style: bold;"/>
+                    <ui:Button text="Clear List" display-tooltip-when-elided="false" name="clear-list"
+                               tooltip="Clear Prefab List" enable-rich-text="false" style="width: 120px;"/>
+                </ui:VisualElement>
+                <ui:Label
+                        text="&lt;i&gt;Select any prefab in your project view and click &quot;Add To Prefab List&quot;.&#10;Right Click the prefabs buttons for more options&lt;/i&gt;"
+                        display-tooltip-when-elided="false" enable-rich-text="true" picking-mode="Ignore"
+                        style="margin-bottom: 10px; font-size: 10px;"/>
+                <ui:VisualElement name="prefabs-controls" picking-mode="Ignore"
+                                  style="flex-direction: row; align-items: center; margin-bottom: 5px;">
+                    <uie:ToolbarSearchField name="prefabs-search"
+                                            tooltip="Filter prefabs by name. Leave empty to show all."
+                                            style="flex-grow: 1; flex-shrink: 1;"/>
+                    <ui:Slider name="prefab-thumb-size" low-value="0.4" high-value="2" value="1"
+                               tooltip="Adjust the size of the prefab thumbnails in the list below."
+                               style="flex-grow: 0; flex-shrink: 0; width: 110px; margin-left: 6px;"/>
+                </ui:VisualElement>
+                <ui:ScrollView name="prefabs-scroll" mode="Vertical"
+                               style="max-height: 320px; flex-grow: 0; flex-shrink: 0;">
+                    <ui:VisualElement name="prefabs-holder" picking-mode="Ignore"
+                                      style="flex-grow: 1; flex-direction: row; flex-wrap: wrap; justify-content: flex-start;"/>
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement name="drag-drop-section" picking-mode="Ignore"
+                              style="flex-grow: 1; background-color: rgba(0, 0, 0, 0.17); margin-left: 5px; margin-right: 5px; margin-top: 5px; margin-bottom: 5px; display: flex;">
+                <ui:Label text="Drag and Drop Prefabs Here" name="drag-drop-text"
+                          style="-unity-text-align: middle-center; padding-left: 15px; padding-right: 15px; padding-top: 15px; padding-bottom: 15px;"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="add-selected-objects" picking-mode="Ignore"
+                              style="flex-grow: 1; background-color: rgba(0, 255, 112, 0.39); padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px; margin-left: 5px; margin-right: 5px; margin-top: 5px; margin-bottom: 5px; flex-direction: row; justify-content: space-between; align-self: auto; align-items: auto; align-content: auto; flex-wrap: wrap;">
+                <ui:Label text="12 Prefabs roots selected" display-tooltip-when-elided="false"
+                          name="add-selected-objects-label" enable-rich-text="false" picking-mode="Ignore"
+                          style="margin-bottom: 5px; padding-left: 4px; -unity-text-align: middle-left; flex-grow: 1;"/>
+                <ui:Button text="Add To Prefab List" name="add-selected-objects-button" style="width: 150px;"/>
+            </ui:VisualElement>
+            <ui:Foldout text="&lt;b&gt;Main Settings&lt;/b&gt;" name="main-settings-foldout"
+                        style="margin-bottom: 10px; margin-top: 10px; transition-duration: 0.5s; transition-property: visibility;">
+                <uie:EnumField label="Use Mode" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                               name="mode-dropdown" focusable="false"
+                               tooltip="Precision (P): one per click. Multiple (U): many. Eraser (I): erase. Edit (O): realign placed."/>
+                <uie:EnumField label="Raycast Mode" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                               name="raycast-mode"
+                               tooltip="Mesh: placed on the mesh surface. Physical Collider: placed on colliders; required for Terrains. Both: checks mesh surfaces and colliders, then uses the closest hit."/>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Precision Mode&lt;/b&gt;" name="single-section" style="margin-bottom: 10px;">
+                <ui:Toggle label="Change Prefab after placing  " name="single-mode-change-prefab"
+                           tooltip="The selected prefab changes after each placement. Useful for creating nature environments."/>
+                <ui:Toggle label="Add Painted to Raycast Mesh" name="single-mode-add-mesh"
+                           tooltip="Includes newly placed prefabs in the raycast mesh, so later ones stack on top."/>
+                <uie:FloatField label="Shortcut Y Rotation Angle" value="15"
+                                tooltip="Rotation angle (degrees) applied to the prefab each time you press the rotation shortcut key."
+                                name="shortcut-rotation-angle"/>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Parenting&lt;/b&gt;" name="parent-section"
+                        style="-unity-font-style: normal; margin-bottom: 10px;">
+                <uie:EnumField label="Parent Mode" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                               name="parenting-mode"
+                               tooltip="No Parent: independent. Fixed Parent: a chosen object. Hit Surface Parent: the object placed on."/>
+                <ui:Label text="⚠ Required Parent" display-tooltip-when-elided="false" name="required-parent-label"
+                          enable-rich-text="false" picking-mode="Ignore"
+                          style="background-color: rgba(255, 0, 0, 0.39); padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px; margin-top: 10px; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px;"/>
+                <uie:ObjectField label="Parent" name="parent" allow-scene-objects="true"
+                                 type="UnityEngine.Transform, UnityEngine.CoreModule"
+                                 tooltip="Assign a transform to parent the painted prefabs, helping organize them in the hierarchy."/>
+                <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
+                    <ui:TextField picking-mode="Ignore" label="New Parent" name="parent-name"
+                                  tooltip="New Parent: name to create and set a new default parent for painted prefabs."
+                                  style="flex-grow: 1;"/>
+                    <ui:Button text="Create and use" display-tooltip-when-elided="false" name="create-parent"
+                               enable-rich-text="false"/>
+                </ui:VisualElement>
+                <ui:Toggle label="Uniform Scaled Parents Only"
+                           tooltip="Only parent to uniformly scaled objects, keeping scale consistent and avoiding distorted appearances."
+                           value="true" name="uniform-scaled-parent-only"/>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Brush Multiple Mode&lt;/b&gt;" name="brush-section" style="margin-bottom: 10px;">
+                <ui:Slider label="Size" value="1" high-value="10" name="size" show-input-field="true"
+                           tooltip="Brush Size: Adjust to increase or decrease the area of effect for prefab placement."/>
+                <ui:Slider label="Strength" value="0.3" high-value="1" name="strength" show-input-field="true"
+                           tooltip="Brush Strength: Adjust to increase or decrease the density of prefabs placed in the brush."/>
+                <ui:Slider picking-mode="Ignore" label="Clipping Tolerance" low-value="0.01" value="0.5"
+                           high-value="0.99" name="clipping-strength" show-input-field="true"
+                           tooltip="Allowed mesh overlap. Higher values permit more overlapping; lower values prevent clipping more strictly."/>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Terrain Fit&lt;/b&gt;" name="terrain-deformation-section"
+                        tooltip="Only available in Precision Mode" style="margin-bottom: 10px;">
+                <ui:Toggle label="Use Terrain Fit" name="use-terrain-deformation"
+                           tooltip="Automatically deform the terrain to fit the placed object. Available in Precision Mode only."/>
+                <ui:VisualElement name="deformation-props-section" picking-mode="Ignore" style="flex-grow: 1;">
+                    <ui:Toggle label="Remove Trees" name="remove-trees"
+                               tooltip="Removes trees from the Terrain while placing. Only affects Unity’s built-in Terrain Tree instances."/>
+                    <ui:Slider label="Fit Size" value="1" high-value="2" name="deformation-size" show-input-field="true"
+                               low-value="0.5" inverted="false"
+                               tooltip="Controls how large the flattened terrain area will be. Available in Precision Mode only."/>
+                    <ui:Slider label="Fit Smoothness" value="0.3" high-value="1" name="deformation-smothness"
+                               show-input-field="true"
+                               tooltip="Adjusts the transition smoothness between flat and natural terrain. Available in Precision Mode only."/>
+                    <ui:FloatField label="Fit Offset" value="0" name="adaptive-terrian-offset"
+                                   tooltip="Moves the flattened terrain up or down relative to the object. Precision Mode only."/>
+                </ui:VisualElement>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Placement&lt;/b&gt;" name="placement-section" value="true"
+                        style="margin-bottom: 10px;">
+                <uie:LayerMaskField label="Raycast Layers" name="layer"
+                                    tooltip="Select the layers on which the brush is allowed to place prefabs.">
+                    <ui:Button text="Physics Debugger" display-tooltip-when-elided="false" name="physics-debbuger-btn"/>
+                </uie:LayerMaskField>
+                <uie:MaskField label="Allowed Tags" choices="System.Collections.Generic.List`1[System.String]"
+                               name="tags"
+                               tooltip="Select the tags of objects on which the brush is allowed to place prefabs."
+                               style="margin-bottom: 10px;"/>
+                <uie:EnumField label="Snap Mode" value="Center"
+                               type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                               name="snap-mode-dropdown"
+                               tooltip="Define how objects snap: to the grid or to mesh vertices of other objects."/>
+                <ui:VisualElement name="grid-snapping-section" picking-mode="Ignore"
+                                  style="flex-grow: 1; margin-bottom: 10px;">
+                    <ui:VisualElement name="grid-snap-section" picking-mode="Ignore" style="flex-grow: 1;">
+                        <uie:FloatField label="Grid Size" value="1" name="grid-snap-value" is-delayed="true"
+                                        tooltip="Grid spacing for object placement when Grid Snapping is enabled. Higher means wider spacing."/>
+                        <uie:Vector2Field label="Grid Offset" name="grid-offset"
+                                          tooltip="Grid Offset: Control the grid&apos;s starting point for better synchronization with existing scene structures."
+                                          value="0,-0.03"/>
+                        <ui:Slider label="Grid Rotation" value="42" high-value="100" name="grid-snap-rotation"
+                                   show-input-field="true"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="vertex-snapping-section" picking-mode="Ignore"
+                                  style="flex-grow: 1; margin-bottom: 0;">
+                    <uie:LayerMaskField label="Vertex Snap Layer Mask" name="vertex-snapping-layer-mask"
+                                        tooltip="Define the layers that will be utilized when snapping to vertices."
+                                        value="-1"/>
+                    <uie:MaskField label="Vertex Snap Tag Mask" name="vertex-snapping-tag-mask"
+                                   tooltip="Define the object tags that will be allowed for vertex snapping"
+                                   value="-1"/>
+                    <uie:FloatField label="Vertex Snap Distance" value="1" name="vertex-snapping-snap-distance"
+                                    tooltip="Specify the closest distance at which vertex snapping becomes active."/>
+                </ui:VisualElement>
+                <ui:VisualElement name="texture-mask-section" picking-mode="Ignore"
+                                  style="flex-grow: 1; margin-bottom: 10px;">
+                    <ui:Toggle label="Use Texture Mask" name="use-texture-mask-toggle"
+                               tooltip="Texture Mask: Enable to paint objects on terrain areas matching the selected texture."
+                               style="margin-top: 10px;"/>
+                    <ui:VisualElement name="allowed-textures-section" picking-mode="Ignore"
+                                      style="flex-grow: 1; flex-direction: row;">
+                        <ui:Label text="Allowed Textures"
+                                  tooltip="Specify which terrain textures permit painting. Objects are only painted on these areas."
+                                  style="width: 140px; -unity-text-align: middle-left; padding-left: 4px;"/>
+                        <ui:ScrollView mode="Horizontal" name="allowed-textures-holder"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="angles-section" picking-mode="Ignore"
+                                  style="flex-grow: 1; border-bottom-width: 10px;">
+                    <ui:Toggle label="Use Angle Limits" name="use-angle-limits"
+                               tooltip="Restricts placement to a range of surface angles. Helps prevent placement on steep slopes."/>
+                    <ui:VisualElement name="min-max-angles" picking-mode="Ignore">
+                        <uie:FloatField value="0" name="min-slope" label="Min Angle"
+                                        tooltip="Minimum angle (degrees) between the surface normal and up direction allowed for placement."/>
+                        <uie:FloatField value="180" name="max-slope" label="Max angle"
+                                        tooltip="Maximum angle (degrees) between the surface normal and up direction allowed for placement."/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="angles-slider" picking-mode="Ignore"
+                                      style="flex-grow: 1; flex-direction: row; padding-left: 2px; padding-right: 2px;">
+                        <ui:Label text="Min " display-tooltip-when-elided="false" picking-mode="Ignore"
+                                  enable-rich-text="false" style="-unity-text-align: lower-left;"/>
+                        <ui:MinMaxSlider low-limit="0" high-limit="180" name="slope-limits" value="0,90"
+                                         style="flex-grow: 1;"/>
+                        <ui:Label text="Max" display-tooltip-when-elided="false" picking-mode="Ignore"
+                                  enable-rich-text="false" style="-unity-text-align: lower-left;"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="fake-plane-section" picking-mode="Ignore" style="flex-grow: 1;">
+                    <ui:Toggle label="No Raycast Use Fake Plane" name="no-hit-y-pos-toggle"
+                               tooltip="When no surface is hit, uses an imaginary plane. Useful for placing in empty space."
+                               style="justify-content: flex-start; align-items: center;"/>
+                    <uie:FloatField label="Fake Plane Y Position" value="42.2"
+                                    tooltip="The world Y position of the imaginary plane used when no surface is hit."
+                                    name="fake-plane-y-pos"/>
+                    <ui:Toggle label="Closest Surface Priority"
+                               tooltip="Places prefabs on the closest surface, using the fake plane when it is nearest."
+                               name="fake-plane-prio"/>
+                </ui:VisualElement>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Transforms&lt;/b&gt;" name="transform-section" value="true"
+                        style="margin-bottom: 10px;">
+                <uie:EnumField label="Pivot Mode" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                               name="pivot-mode"
+                               tooltip="Mesh Pivot: uses the prefab&apos;s original pivot. Bounds Center: uses its bounding box center."/>
+                <ui:VisualElement name="custom-pivot-selection" picking-mode="Ignore"
+                                  style="flex-grow: 1; flex-direction: row;">
+                    <ui:Label text="1/30" name="custom-pivot-selection-number"
+                              style="-unity-text-align: upper-center; min-width: 58px;"/>
+                    <ui:Label text="Label" name="custom-pivot-selection-name"
+                              style="-unity-text-align: upper-left; flex-grow: 1;"/>
+                    <ui:Button text="Previous" name="custom-pivot-selection-previous"/>
+                    <ui:Button text="Next" name="custom-pivot-selection-next"/>
+                </ui:VisualElement>
+                <ui:VisualElement picking-mode="Ignore"
+                                  style="flex-grow: 1; flex-direction: row; align-self: stretch; justify-content: flex-start; align-items: flex-start; margin-top: 5px;">
+                    <ui:Toggle label="Align to Hit" name="align-with-ground"
+                               tooltip="Aligns the prefab with the surface normal of the hit point."
+                               style="margin-bottom: 5px; margin-top: 5px;"/>
+                    <ui:VisualElement picking-mode="Ignore" name="align-to-hit-axis"
+                                      style="flex-grow: 1; flex-direction: row; padding-left: 3px; align-self: center; justify-content: flex-end;">
+                        <ui:Label text="Align To Hit Axis" style="margin-bottom: 5px; margin-right: 40px;"/>
+                        <ui:VisualElement picking-mode="Ignore" style="flex-grow: 0; flex-direction: row;">
+                            <ui:Toggle text="X" name="align-to-hit-axis-x" value="true"/>
+                            <ui:Toggle text="Y" name="align-to-hit-axis-y" value="true"/>
+                            <ui:Toggle text="Z" name="align-to-hit-axis-z" value="true"/>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:FloatField label="Align to Hit Distance" value="42.2" name="align-to-hit-distance"/>
+                <ui:VisualElement name="rotation-transform" picking-mode="Ignore"
+                                  style="flex-grow: 1; min-height: 70px; margin-bottom: 5px; margin-top: 15px;">
+                    <uie:EnumField label="Rotation Type"
+                                   type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" value="Center"
+                                   name="rotation-type"
+                                   tooltip="Random: varied orientations. Fixed: consistent angle. Scene Camera Rotation: aligns with the scene camera."/>
+                    <uie:Vector3Field label="Fixed Rotation" name="rotation-fixed"/>
+                    <uie:Vector3Field label="Max Rotation" name="rotation-max" value="0,360,0"/>
+                    <uie:Vector3Field label="Min Rotation" name="rotation-min"/>
+                    <ui:VisualElement name="rotation-look-at-section" picking-mode="Ignore"
+                                      style="flex-grow: 0; align-self: stretch; justify-content: space-between; align-items: stretch;">
+                        <ui:VisualElement picking-mode="Ignore" style="flex-grow: 0; flex-direction: row;">
+                            <uie:ObjectField label="Look At Transform"
+                                             type="UnityEngine.Transform, UnityEngine.CoreModule"
+                                             name="rotation-look-at-transform" style="flex-grow: 1;"/>
+                            <ui:Button text="Use Selected Obj" name="look-at-use-selected-btn"/>
+                        </ui:VisualElement>
+                        <ui:Vector3Field label="Look At Rotation Fix" name="look-at-forward-fix" is-delayed="false"
+                                         value="0,0,0"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="scale-transform" picking-mode="Ignore"
+                                  style="flex-grow: 1; min-height: 70px; margin-bottom: 5px;">
+                    <uie:EnumField label="Scale Type" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                                   value="Center" name="scale-type"
+                                   tooltip="Random for varied object sizes, or Fixed for a consistent scale during placement."/>
+                    <uie:Vector3Field label="Fixed Scale" name="scale-fixed" value="1,1,1">
+                        <ui:VisualElement name="scale-proportions-toggle-fixed" style="width: 20px;"/>
+                    </uie:Vector3Field>
+                    <uie:Vector3Field label="Max Scale" name="scale-max">
+                        <ui:VisualElement name="scale-proportions-toggle-max" tooltip="enable constraint"
+                                          style="width: 20px;"/>
+                    </uie:Vector3Field>
+                    <uie:Vector3Field label="Min Scale" name="scale-min">
+                        <ui:VisualElement name="scale-proportions-toggle-min" style="width: 20px;"/>
+                    </uie:Vector3Field>
+                    <uie:Vector3Field label="Max Scale Uniform" name="scale-max-uniform" value="1,1,1"/>
+                    <uie:Vector3Field label="Min Scale Uniform" name="scale-min-uniform"/>
+                </ui:VisualElement>
+                <ui:VisualElement name="offset-transform" picking-mode="Ignore" style="flex-grow: 1; min-height: 70px;">
+                    <uie:EnumField label="Offset Type" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                                   value="Center" name="offset-type"
+                                   tooltip="Random for unpredictable positioning offsets, or Fixed for a uniform offset during placement."/>
+                    <uie:Vector3Field label="Fixed Offset" name="offset-fixed"/>
+                    <uie:Vector3Field label="Max Offset" name="offset-max" value="0,0.5,0"/>
+                    <uie:Vector3Field label="Min Offset" name="offset-min" value="0,0.1,0"/>
+                </ui:VisualElement>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Physics&lt;/b&gt;" name="physics-secttion"
+                        style="margin-bottom: 10px; flex-wrap: wrap; flex-grow: 1;">
+                <ui:Label
+                        text="⚠ No Physics-Compatible GameObject In Your List. Prefab Brush will automatically add a temporary rigidbody and a collider to your objects."
+                        display-tooltip-when-elided="false" name="no-rigidbody-selected"
+                        tooltip="No prefab in your list has a Non-Kinematic Rigidbody and a Non-Trigger Collider."
+                        enable-rich-text="true" picking-mode="Ignore" parse-escape-sequences="false"
+                        style="background-color: rgba(255, 236, 0, 0.11); padding-left: 5px; padding-right: 5px; padding-top: 5px; padding-bottom: 5px; margin-top: 0; border-top-left-radius: 5px; border-bottom-left-radius: 5px; border-top-right-radius: 5px; border-bottom-right-radius: 5px; margin-bottom: 5px; flex-wrap: wrap; flex-grow: 1; flex-direction: row; white-space: normal;"/>
+                <ui:Toggle value="false" text=" Simulate Physics" name="simulate-physics-toggle"
+                           tooltip="Painted objects fall and settle naturally. Missing Rigidbody/Collider get temporary ones during simulation."
+                           style="margin-bottom: 10px;"/>
+                <uie:EnumField label="Simulation Mode" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                               value="Center" name="physics-simulation-mode"
+                               tooltip="Physics Simulation Mode: Choose &apos;Automatic&apos; for continuous physics interactions or &apos;Step&apos; for controlled, incremental simulations.">
+                    <ui:Button text="Physics Settings" enable-rich-text="false" name="btn-physics-settings"/>
+                </uie:EnumField>
+                <uie:EnumField label="Affect Objects" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                               value="Center" name="physics-affect-objects"
+                               tooltip="Which objects physics moves. Only New Spawned: this session (recommended). All: every scene rigidbody."/>
+                <ui:VisualElement name="physics-step-section" picking-mode="Ignore"
+                                  style="flex-grow: 1; flex-direction: row;">
+                    <ui:Slider picking-mode="Ignore" label="Step Value" value="0.02" high-value="0.15" low-value="0.01"
+                               name="physics-step-slider" show-input-field="true"
+                               tooltip="Increment for step-by-step physics simulations. Higher values make larger jumps per step."
+                               style="margin-bottom: 10px; flex-grow: 1;"/>
+                    <ui:Button text="Step Physics" name="step-physics-button"
+                               tooltip="Simulates one physics step.&#10;&#10;Hold the button to step continuously."/>
+                </ui:VisualElement>
+                <ui:Toggle label="Use Custom Layer For Physical Objects" name="physics-use-custom-toggle"
+                           tooltip="Temporarily moves new physics objects to a chosen layer for collisions. Layers reset afterward."
+                           style="margin-top: 10px;"/>
+                <uie:LayerField label="New Objects Temporary Layer" name="physics-use-custom-layer"
+                                tooltip="Temporary layer for new objects so they collide with your environment. See Raycast Layers."/>
+                <ui:Label text="Collide with" name="physics-collider-with-text" picking-mode="Ignore"
+                          enable-rich-text="false" display-tooltip-when-elided="false"
+                          style="-unity-font-style: italic; white-space: normal; padding-left: 3px; font-size: 10px; padding-top: 1px;"/>
+                <ui:VisualElement name="add-force" picking-mode="Ignore" style="margin-top: 10px;">
+                    <ui:Toggle name="custom-props-impulse-toggle" text=" Impulse on Spawn"
+                               tooltip="Applies an initial force to objects as they are placed, for a dynamic entry."/>
+                    <uie:EnumField label="Force" type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule"
+                                   value="Center" name="custom-props-impulse-type" style="flex-grow: 1;"/>
+                    <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
+                        <uie:Vector3Field label="Fixed Direction" name="custom-props-impulse-fixed" value="1,1,1"
+                                          style="flex-grow: 1;"/>
+                        <ui:Button text="Align With Scene View" name="align-with-scene-view-fixed-impulse"
+                                   tooltip="Align the direction with the scene view camera direction"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
+                        <uie:Vector3Field label="Max Direction" name="custom-props-impulse-max" value="1,1,1"
+                                          style="flex-grow: 1;"/>
+                        <ui:Button text="Align With Scene View" name="align-with-scene-view-max-impulse"
+                                   tooltip="Align the direction with the scene view camera direction"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement picking-mode="Ignore" style="flex-grow: 1; flex-direction: row;">
+                        <uie:Vector3Field label="Min Direction" name="custom-props-impulse-min" value="-1,0,-1"
+                                          style="flex-grow: 1;"/>
+                        <ui:Button text="Align With Scene View" name="align-with-scene-view-min-impulse"
+                                   tooltip="Align the direction with the scene view camera direction"/>
+                    </ui:VisualElement>
+                    <ui:Slider picking-mode="Ignore" label="Impulse force" value="5" high-value="15"
+                               name="impulse-force-slider" show-input-field="true"
+                               tooltip="Magnitude of the initial force applied when Impulse on Spawn is enabled. Higher means stronger."/>
+                </ui:VisualElement>
+                <ui:Button text="Reset Velocities" name="physics-reset-bodies" style="margin-top: 10px;"/>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Advanced Settings&lt;/b&gt;" name="advanced-options-section"
+                        style="margin-bottom: 10px;">
+                <ui:Toggle label="Make New Objects Static" name="objects-static-toggle"
+                           tooltip="Marks newly placed objects as static so physics and dynamic forces do not affect them."
+                           style="margin-bottom: 10px;"/>
+                <ui:Toggle label="Make New Objects Erasable" name="objects-erasable-toggle"
+                           tooltip="If true, new objects can be erased with the eraser tool." value="true"
+                           style="margin-bottom: 10px;"/>
+                <ui:Toggle label="Add New Objects To Mesh Clipping Test" name="objects-clipping-test-toggle"
+                           tooltip="New objects get Mesh Clipping Checks, so overlapping prefabs won&apos;t be placed later."
+                           value="true" style="margin-bottom: 10px;"/>
+                <ui:Toggle label="Show Clipping Bounds" name="show-bounds"/>
+                <ui:Toggle label="Show Brush Guide Lines" name="show-brush-world-lines" style="margin-top: 10px;"/>
+                <uie:FloatField label="Guide Lines Distance" value="10" name="guide-lines-distance"/>
+                <ui:Toggle label="Show Raycast Hit Point" name="show-raycast-hit-point" style="display: none;"/>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Shortcuts&lt;/b&gt;" name="shortcuts-section" style="margin-bottom: 10px;">
+                <ui:Label name="shortcuts-label" style="margin-top: 10px;"/>
+            </ui:Foldout>
+            <ui:Foldout text="&lt;b&gt;Special Effects&lt;/b&gt;" name="special-effects-section"
+                        style="margin-bottom: 10px;">
+                <ui:Toggle label="Use Special Effects" value="false" name="use-special-effects"/>
+                <ui:Slider label="Light Intensity" value="2.5" high-value="5" name="light-intensity"
+                           show-input-field="true"/>
+                <ui:Slider label="Light Radius" value="1" high-value="10" name="light-range" show-input-field="true"/>
+                <uie:ColorField label="Light Color" value="rgb(251, 253, 253)" show-alpha="false" name="light-color"/>
+                <uie:ObjectField label="Spawn Sound" name="sound-clip-field"
+                                 type="UnityEngine.AudioClip, UnityEngine.AudioModule"/>
+                <ui:Slider label="Sound Volume" value="1" high-value="10" name="special-effects-volume"
+                           show-input-field="true"/>
+            </ui:Foldout>
+        </ui:VisualElement>
+        <ui:VisualElement name="custom-props-section"
+                          style="flex-grow: 1; flex-direction: column; margin-top: 10px; margin-bottom: 10px; padding-left: 4px;">
+            <ui:Label text="Prefab name" display-tooltip-when-elided="false" name="custom-props-prefab-name"
+                      enable-rich-text="false"
+                      style="-unity-font-style: bold; margin-bottom: 10px; -unity-text-align: middle-left; font-size: 14px;"/>
+            <ui:VisualElement style="flex-grow: 1; flex-direction: row; margin-bottom: 10px;">
+                <ui:VisualElement picking-mode="Ignore" name="custom-props-icon"
+                                  style="background-image: none; -unity-background-scale-mode: scale-to-fit; min-width: 140px; min-height: 250px; margin-right: 10px;"/>
+                <ui:VisualElement
+                        style="flex-grow: 1; justify-content: flex-start; align-items: stretch; align-self: flex-start;">
+                    <ui:VisualElement name="pivot" picking-mode="Ignore" style="margin-bottom: 10px;">
+                        <ui:Toggle name="custom-props-pivot-toggle" text=" Use Custom Pivot"/>
+                        <uie:EnumField label="Custom Pivot Mode"
+                                       type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" value="Center"
+                                       name="custom-props-pivot-type"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="offset" picking-mode="Ignore">
+                        <ui:Toggle name="custom-props-offset-toggle" text=" Use custom Offset"/>
+                        <uie:EnumField label="Offset type"
+                                       type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" value="Center"
+                                       name="custom-props-offset-type"/>
+                        <uie:Vector3Field label="Fixed Offset" name="custom-props-offset-fixed"/>
+                        <uie:Vector3Field label="Max Offset" name="custom-props-offset-max"/>
+                        <uie:Vector3Field label="Min Offset" name="custom-props-offset-min"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="rotation" picking-mode="Ignore" style="margin-top: 10px;">
+                        <ui:Toggle name="custom-props-rotation-toggle" text=" Use Custom Rotation"/>
+                        <uie:EnumField label="Rotation type"
+                                       type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" value="Center"
+                                       name="custom-props-rotation-type"/>
+                        <uie:Vector3Field label="Fixed Rotation" name="custom-props-rotation-fixed">
+                            <ui:Button text="Use prefab Rotation" display-tooltip-when-elided="false"
+                                       name="custom-prop-rot-use-prefab" enable-rich-text="false"/>
+                        </uie:Vector3Field>
+                        <uie:Vector3Field label="Max Rotation" name="custom-props-rotation-max"/>
+                        <uie:Vector3Field label="Min rotation" name="custom-props-rotation-min"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="scale" picking-mode="Ignore" style="margin-top: 10px;">
+                        <ui:Toggle name="custom-props-scale-toggle" text=" Use Custom Scale"/>
+                        <uie:EnumField label="Scale type"
+                                       type="UnityEngine.TextAlignment, UnityEngine.TextRenderingModule" value="Center"
+                                       name="custom-props-scale-type"/>
+                        <uie:Vector3Field label="Fixed Scale" name="custom-props-scale-fixed">
+                            <ui:Button text="Use Prefab Scale" display-tooltip-when-elided="false"
+                                       name="custom-prop-scale-use-prefab" enable-rich-text="false"/>
+                        </uie:Vector3Field>
+                        <uie:Vector3Field label="Max Scale" name="custom-props-scale-max">
+                            <ui:Button text="Multiply by Prefab Scale" display-tooltip-when-elided="false"
+                                       name="custom-props-scale-multiply-max" enable-rich-text="false"/>
+                        </uie:Vector3Field>
+                        <uie:Vector3Field label="Min Scale" name="custom-props-scale-min">
+                            <ui:Button text="Multiply by Prefab Scale" display-tooltip-when-elided="false"
+                                       name="custom-props-scale-multiply-min"/>
+                        </uie:Vector3Field>
+                        <uie:Vector3Field label="Max Scale Uniform" name="custom-props-scale-max-uniform"
+                                          value="1,1,1"/>
+                        <uie:Vector3Field label="Min Scale Uniform" name="custom-props-scale-min-uniform"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button text="Back" display-tooltip-when-elided="false" name="custom-props-back"
+                       enable-rich-text="false"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="settings-section" style="flex-grow: 1;">
+            <ui:Foldout name="settings-main-foldout" text="&lt;b&gt;Main&lt;/b&gt;" style="margin-bottom: 8px;">
+                <ui:Toggle label="Show prefab name under thumbnail" name="settings-show-prefab-name" value="true"
+                           tooltip="Show the name label under each prefab thumbnail. Turn off for a compact, icon-only list."
+                           style="margin-bottom: 10px;"/>
+                <uie:FloatField label="Scroll Rotation Speed" value="1" name="settings-scroll-rotation"
+                                tooltip="How fast rotation changes with the X/Y/Z + scrollwheel shortcuts in precision mode."/>
+                <ui:VisualElement name="pen-pressure-holder" picking-mode="Ignore"
+                                  style="flex-grow: 1; margin-top: 10px;">
+                    <ui:Label text="&lt;b&gt;Pen Pressure&lt;/b&gt;" display-tooltip-when-elided="false"
+                              picking-mode="Ignore" style="margin-left: 3px; margin-bottom: 5px;"/>
+                    <ui:Label text="Unfortunately Pen Pressure only works with Unity 2022.1 or newer."
+                              display-tooltip-when-elided="false" name="pen-pressure-message" enable-rich-text="false"
+                              picking-mode="Ignore" style="-unity-font-style: italic;"/>
+                    <ui:Toggle label="Use Pen Pressure" name="use-pressure-toggle"
+                               tooltip="Enables stylus/tablet pressure sensitivity, adjusting brush strength or radius by how hard you press."/>
+                    <uie:EnumField label="Pen Pressure Mode" index="-1"
+                                   choices="System.Collections.Generic.List`1[System.String]" name="pen-pressure-mode"
+                                   tooltip="How pen pressure affects the brush. Strength: varies intensity. Radius: adjusts brush size."/>
+                </ui:VisualElement>
+            </ui:Foldout>
+            <ui:Foldout name="settings-caching-foldout" text="&lt;b&gt;Caching&lt;/b&gt;" style="margin-bottom: 8px;">
+                <ui:Toggle label="Cache thumbnails" name="settings-cache-thumbnails" value="true"
+                           tooltip="Caches prefab thumbnails to disk so they load instantly and survive editor restarts."
+                           style="margin-bottom: 8px;"/>
+                <ui:VisualElement name="cache-row" picking-mode="Ignore"
+                                  style="flex-direction: row; align-items: center; flex-wrap: wrap;">
+                    <ui:Label text="Cache size: -" name="cache-folder-size" picking-mode="Ignore"
+                              style="flex-grow: 1; -unity-text-align: middle-left; margin-left: 3px;"/>
+                    <ui:Button text="Open Folder" display-tooltip-when-elided="false" name="cache-open-folder"
+                               enable-rich-text="false"
+                               tooltip="Open the thumbnails cache folder in your file explorer."/>
+                    <ui:Button text="Clear Cache Folder" display-tooltip-when-elided="false" name="cache-clear-folder"
+                               enable-rich-text="false"
+                               tooltip="Delete all cached prefab thumbnails (memory and disk). They will be regenerated when needed."/>
+                </ui:VisualElement>
+            </ui:Foldout>
+            <ui:Foldout name="settings-colors-foldout" text="&lt;b&gt;Colors&lt;/b&gt;" style="margin-bottom: 8px;">
+                <uie:ColorField label="Brush Color" value="#6CFF001E" name="settings-brush-color"/>
+                <uie:ColorField label="Border Color" value="#FFFFFF46" name="settings-brush-border-color"/>
+                <uie:ColorField label="Eraser Brush Color" value="#FF000032" name="settings-eraser-color"/>
+                <uie:ColorField label="Grid Color" value="#FF000032" name="settings-grid-color"/>
+                <uie:ColorField label="Invalid Location" value="#FF000032" name="settings-invalid-location-color"/>
+            </ui:Foldout>
+            <ui:Foldout name="settings-actions-foldout" text="&lt;b&gt;Actions&lt;/b&gt;" style="margin-bottom: 8px;">
+                <ui:Button text="Reset Hidden Warnings" display-tooltip-when-elided="false"
+                           name="settings-reset-warnings" enable-rich-text="false"
+                           tooltip="Shows all warnings again that were hidden using Hide Forever (right-click a warning's X)."
+                           style="-unity-text-align: middle-center;"/>
+                <ui:Button text="Reset Settings" display-tooltip-when-elided="false" name="settings-reset"
+                           enable-rich-text="false" style="-unity-text-align: middle-center;"/>
+            </ui:Foldout>
+            <ui:Foldout name="settings-shortcuts-foldout" text="&lt;b&gt;Short Cuts&lt;/b&gt;"
+                        style="margin-bottom: 8px;">
+                <ui:VisualElement name="shortcuts" picking-mode="Ignore">
+                    <ui:VisualElement name="modular-shortcuts-holder" picking-mode="Ignore"/>
+                    <ui:VisualElement picking-mode="Ignore" style="flex-direction: row-reverse;">
+                        <ui:Button text="Reset Shortcuts" display-tooltip-when-elided="false" name="reset-shortcuts"
+                                   enable-rich-text="false"/>
+                        <ui:Button text="Keycodes On Docs" display-tooltip-when-elided="false" name="keycode-button"
+                                   enable-rich-text="false"/>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:Foldout>
+        </ui:VisualElement>
+    </ui:ScrollView>
+    <ui:VisualElement name="bottom-menu" picking-mode="Ignore"
+                      style="position: absolute; bottom: 0; left: 0; width: 100%; height: 36px; flex-direction: row; align-items: center; justify-content: flex-end; flex-wrap: nowrap; background-color: rgba(0, 0, 0, 0.2); border-top-width: 1px; border-top-color: rgba(255, 255, 255, 0.12); padding-top: 4px; padding-bottom: 4px; padding-left: 6px; padding-right: 6px;">
+        <ui:Toggle text="Prefab Brush Overlay" name="overlay-toggle"
+                   tooltip="Show or hide the Prefab Brush overlay in the Scene View."
+                   style="margin-right: auto; margin-left: 2px; display: none;"/>
+        <ui:Button text="✷ &lt;b&gt;Settings&lt;/b&gt;" display-tooltip-when-elided="false" name="settings-button"
+                   tooltip="Global settings, colors and shortcuts"
+                   style="font-size: 12px; width: 115px; height: 20px;"/>
+        <ui:Button text="☰ &lt;b&gt;Docs&lt;/b&gt;" display-tooltip-when-elided="false" name="documentation-button"
+                   tooltip="Documentation" style="font-size: 12px; width: 115px; height: 20px;"/>
+    </ui:VisualElement>
+</ui:UXML>

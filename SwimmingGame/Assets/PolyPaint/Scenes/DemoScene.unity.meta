@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 07e861538abe897408c520554e4a2524
+DefaultImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Scenes/DemoScene.unity
+  uploadId: 1059438

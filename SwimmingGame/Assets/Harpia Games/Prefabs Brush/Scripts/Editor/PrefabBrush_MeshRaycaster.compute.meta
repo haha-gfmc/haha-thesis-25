@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: d4fc580466251c64eab570cb24c9630f
+ComputeShaderImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 260560
+  packageName: Prefab Brush - Easy Object Placement Tool & Level Designer
+  packageVersion: 1.5.7
+  assetPath: Assets/Harpia Games/Prefabs Brush/Scripts/Editor/PrefabBrush_MeshRaycaster.compute
+  uploadId: 971710

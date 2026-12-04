@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b261f6b2e82911d4da6df87fddce48ea
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8574412962073106934
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 260560
+  packageName: Prefab Brush - Easy Object Placement Tool & Level Designer
+  packageVersion: 1.5.7
+  assetPath: Assets/Harpia Games/Prefabs Brush/Samples/Terrain Data/PB - Dirty Layer.terrainlayer
+  uploadId: 971710

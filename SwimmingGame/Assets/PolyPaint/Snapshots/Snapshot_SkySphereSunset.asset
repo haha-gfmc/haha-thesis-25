@@ -1,0 +1,515 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15589602123b1a5448bfcd4f03a809c2, type: 3}
+  m_Name: Snapshot_SkySphereSunset
+  m_EditorClassIdentifier: Assembly-CSharp::PolyPaint.SnapshotSO
+  points:
+  - worldPosition: {x: 29.947914, y: 15.104166, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 38.194447, y: 16.319447, z: -16.319443}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 25.462967, y: 25.462967, z: -25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 29.947914, y: 29.947914, z: -15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 40.97222, y: 0.0000014901161, z: -17.534723}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 43.923615, y: -0.00000004656613, z: -0.00000004656613}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 32.16146, y: -0.0000012340024, z: -32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4288598271
+  - worldPosition: {x: 29.947914, y: -15.104166, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 40.972225, y: 17.534723, z: 0.0000014901161}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: 32.16146, y: 32.161457, z: -0.0000012340024}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 29.947914, y: 29.947914, z: 15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 38.194447, y: -16.319447, z: -16.319447}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 25.462967, y: -25.462967, z: -25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 29.947914, y: -29.947914, z: -15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 38.194447, y: 16.319447, z: 16.319443}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: 25.462967, y: 25.462967, z: 25.462961}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 40.97222, y: -17.534723, z: -0.00000074505806}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 32.16146, y: -32.161457, z: 0.0000012340024}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 29.947914, y: -29.947914, z: 15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 38.194447, y: -16.319445, z: 16.319445}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 25.462967, y: -25.462967, z: 25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 40.97222, y: -0.00000074505806, z: 17.534723}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 29.947918, y: -15.104166, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 29.947914, y: 15.104164, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: 16.319445, y: -16.319448, z: 38.194447}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 15.104166, y: -29.947914, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 32.161457, y: 0, z: 32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 17.534723, y: 0.0000014901161, z: 40.97222}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -0.0000008381903, y: -0.0000015366822, z: 43.923615}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 0.00000074505806, y: -17.534723, z: 40.97222}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 0, y: -32.161457, z: 32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -15.104166, y: -29.947914, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 16.319447, y: 16.319447, z: 38.194447}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -16.319447, y: -16.319447, z: 38.19445}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -25.462967, y: -25.462967, z: 25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 15.104166, y: 29.947914, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -0.0000014901161, y: 17.534723, z: 40.972225}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: 16.319447, y: 38.194447, z: 16.319443}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: 29.947914, y: 29.947914, z: 15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 17.534723, y: 40.97222, z: -0.0000014901161}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: -0.0000007916242, y: 43.923615, z: -0.0000006053597}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: 32.16146, y: 32.161457, z: -0.0000012340024}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 29.947914, y: 29.947914, z: -15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 16.319448, y: 38.194447, z: -16.319445}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: 25.462967, y: 25.462967, z: -25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 0.00000074505806, y: 40.97222, z: 17.534723}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: -0.00000011641532, y: 32.16146, z: 32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -15.104166, y: 29.947914, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -16.319443, y: 16.319447, z: 38.194447}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -16.319445, y: 38.194447, z: 16.319445}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: -17.534723, y: -0.00000074505806, z: 40.97222}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -25.462967, y: 25.462967, z: 25.462961}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -29.947918, y: -15.104166, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -29.947914, y: 15.104164, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -38.194447, y: -16.319447, z: 16.319447}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -29.947914, y: -29.947914, z: 15.104164}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -32.161457, y: -0.00000074505806, z: 32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -40.97222, y: 0.0000014901161, z: 17.534723}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -43.923615, y: -0.0000015366822, z: 0.00000004656613}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -40.97222, y: -17.534723, z: 0.00000074505806}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -32.161457, y: -32.161457, z: -0.00000074505806}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -29.947918, y: -29.947914, z: -15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -38.19445, y: 16.319447, z: 16.319443}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -38.194447, y: -16.319445, z: -16.319445}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -25.462967, y: -25.462967, z: -25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -29.947914, y: -15.104166, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -40.97222, y: -0.00000074505806, z: -17.534723}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -32.161457, y: 0.00000074505806, z: -32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -29.947914, y: 15.104166, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -38.194447, y: 16.319448, z: -16.319445}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -25.462967, y: 25.462961, z: -25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -29.947914, y: 29.947914, z: -15.104164}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -40.972225, y: 17.534723, z: -0.0000014901161}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -32.161457, y: 32.161457, z: 0.00000074505806}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -29.947918, y: 29.947914, z: 15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -29.947918, y: 29.947914, z: 15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -17.534723, y: 40.97222, z: 0.00000074505806}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: -32.161457, y: 32.161457, z: 0.00000074505806}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -29.947914, y: 29.947914, z: -15.104164}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -16.319443, y: 38.194447, z: -16.319447}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: -25.462967, y: 25.462961, z: -25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -0.0000014901161, y: 40.972225, z: -17.534723}
+    color:
+      serializedVersion: 2
+      rgba: 4289040716
+  - worldPosition: {x: -15.104166, y: 29.947914, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 15.104166, y: 29.947914, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: -16.319445, y: 16.319445, z: -38.194447}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -29.947914, y: 15.104166, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -0.00000011641532, y: 32.161457, z: -32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4287516128
+  - worldPosition: {x: 0.00000074505806, y: 17.534723, z: -40.97222}
+    color:
+      serializedVersion: 2
+      rgba: 4278206207
+  - worldPosition: {x: -0.0000007916242, y: -0.0000006053597, z: -43.923615}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 16.319447, y: 16.319443, z: -38.194447}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 29.947914, y: 15.104166, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -17.534723, y: 0.00000074505806, z: -40.97222}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -32.161457, y: 0.00000074505806, z: -32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: -29.947914, y: -15.104166, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 17.534723, y: -0.0000014901161, z: -40.97222}
+    color:
+      serializedVersion: 2
+      rgba: 4278224383
+  - worldPosition: {x: 32.16146, y: -0.0000012340024, z: -32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4288598271
+  - worldPosition: {x: 29.947914, y: -15.104166, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -16.319445, y: -16.319448, z: -38.194447}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -25.462967, y: -25.462967, z: -25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 16.319448, y: -16.319445, z: -38.194447}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: 25.462967, y: -25.462967, z: -25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -0.0000014901161, y: -17.534723, z: -40.972225}
+    color:
+      serializedVersion: 2
+      rgba: 4278194175
+  - worldPosition: {x: -15.104166, y: -29.947914, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 15.104166, y: -29.947914, z: -29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -16.319445, y: -38.194447, z: -16.319445}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -29.947918, y: -29.947914, z: -15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -0.00000011641532, y: -32.161457, z: -32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 0.00000074505806, y: -40.97222, z: -17.534723}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -0.0000007916242, y: -43.923615, z: 0.0000006053597}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 16.319447, y: -38.194447, z: -16.319443}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 29.947914, y: -29.947914, z: -15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -17.534723, y: -40.97222, z: -0.00000074505806}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -32.161457, y: -32.161457, z: -0.00000074505806}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -29.947914, y: -29.947914, z: 15.104164}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 17.534723, y: -40.97222, z: 0.0000014901161}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 32.16146, y: -32.161457, z: 0.0000012340024}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 29.947914, y: -29.947914, z: 15.104166}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -16.319443, y: -38.194447, z: 16.319447}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -25.462967, y: -25.462967, z: 25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -15.104166, y: -29.947914, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 16.319448, y: -38.194447, z: 16.319445}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 25.462967, y: -25.462967, z: 25.462967}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 15.104166, y: -29.947914, z: 29.947914}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: -0.0000014901161, y: -40.972225, z: 17.534723}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259
+  - worldPosition: {x: 0, y: -32.161457, z: 32.161457}
+    color:
+      serializedVersion: 2
+      rgba: 4287365259

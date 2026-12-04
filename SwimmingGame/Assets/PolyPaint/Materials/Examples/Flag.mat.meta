@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d11e9e61a41adc84abc52d64e1d6040e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Materials/Examples/Flag.mat
+  uploadId: 1059438

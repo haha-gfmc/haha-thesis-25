@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 60f62ce8e5f6bec4b9c6eece3ba59ff2
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Materials/Debug/PolyPaint_VertexColourDebug.mat
+  uploadId: 1059438

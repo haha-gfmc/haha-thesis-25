@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 7e37161bd26719447a43c7e6f5422e5a
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Materials/Examples/Water.mat
+  uploadId: 1059438

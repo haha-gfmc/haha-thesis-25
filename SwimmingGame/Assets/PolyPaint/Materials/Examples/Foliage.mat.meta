@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 37ba0b099ff7aca4391963bb2f4a781e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Materials/Examples/Foliage.mat
+  uploadId: 1059438

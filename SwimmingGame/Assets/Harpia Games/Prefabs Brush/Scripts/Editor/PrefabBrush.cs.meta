@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: ff2b708c7128743cdacd2e2844ce5a1d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_VisualTreeAsset: {fileID: 9197481963319205126, guid: 2fbf2de9f36aa42f8b10364592e14327, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 260560
+  packageName: Prefab Brush - Easy Object Placement Tool & Level Designer
+  packageVersion: 1.5.7
+  assetPath: Assets/Harpia Games/Prefabs Brush/Scripts/Editor/PrefabBrush.cs
+  uploadId: 971710

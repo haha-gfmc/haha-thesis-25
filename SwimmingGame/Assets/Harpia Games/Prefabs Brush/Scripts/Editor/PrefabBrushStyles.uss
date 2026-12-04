@@ -1,0 +1,53 @@
+/* Prefab Brush - shared styles for the prefab card template */
+
+.prefab {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: space-between;
+    width: 75px;
+}
+
+.prefab-icon {
+    max-width: 100%;
+    width: 100%;
+    flex-grow: 1;
+    -unity-background-scale-mode: scale-to-fit;
+    flex-direction: row-reverse;
+    align-self: flex-end;
+    height: 75px;
+}
+
+.prefab-remove {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+}
+
+.prefab-status-icons {
+    flex-grow: 1;
+    position: absolute;
+    height: 62px;
+    left: 0;
+    width: 20px;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.prefab-status-icon {
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    height: 12px;
+    width: 12px;
+    color: rgb(255, 255, 255);
+}
+
+.prefab-name {
+    width: 100%;
+    min-height: 18px;
+    -unity-text-align: middle-center;
+    font-size: 12px;
+    white-space: normal;
+    padding: 0;
+    margin: 0;
+    text-overflow: clip;
+}

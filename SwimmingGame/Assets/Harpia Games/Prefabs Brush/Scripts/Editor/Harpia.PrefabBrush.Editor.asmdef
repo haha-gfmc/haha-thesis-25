@@ -1,0 +1,21 @@
+{
+  "name": "Harpia.PrefabBrush.Editor",
+  "rootNamespace": "Harpia.PrefabBrush",
+  "references": [
+    "Harpia.PrefabBrush",
+    "Unity.Burst",
+    "Unity.Collections",
+    "Unity.EditorCoroutines.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

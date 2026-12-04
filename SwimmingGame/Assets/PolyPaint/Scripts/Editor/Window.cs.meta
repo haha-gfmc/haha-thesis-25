@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: f82c6d19993bbbd418a03eb9870b4549
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Scripts/Editor/Window.cs
+  uploadId: 1059438

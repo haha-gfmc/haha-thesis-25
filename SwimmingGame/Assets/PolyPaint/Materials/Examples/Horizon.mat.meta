@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 2ce84587c4789fb4eae5cc7cad87a298
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Materials/Examples/Horizon.mat
+  uploadId: 1059438

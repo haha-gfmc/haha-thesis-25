@@ -1,0 +1,32 @@
+{
+    "name": "PolyPaint.Editor",
+    "rootNamespace": "",
+    "references": [
+        "PolyPaint",
+        "GUID:1826c0224c0d048b88112c79bbb0cd85",
+        "GUID:03ca3ee4acaf74592bc6d299ca86aa27",
+        "GUID:0f9e8f73c69964f1e8176f9a0b86f9b2"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [
+        {
+            "name": "com.unity.probuilder",
+            "expression": "1.0.0",
+            "define": "POLYPAINT_PROBUILDER"
+        },
+        {
+            "name": "com.unity.formats.fbx",
+            "expression": "4.0.0",
+            "define": "POLYPAINT_FBX_EXPORTER"
+        }
+    ],
+    "noEngineReferences": false
+}

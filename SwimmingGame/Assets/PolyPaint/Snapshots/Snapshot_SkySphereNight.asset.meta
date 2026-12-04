@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 3a155b1c1dffbf748839aa9ba88a03ff
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Snapshots/Snapshot_SkySphereNight.asset
+  uploadId: 1059438

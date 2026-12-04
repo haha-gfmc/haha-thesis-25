@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 230f80a484fd2384ba02c35424b71c5d
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 2100000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Materials/PolyPaint_Icon_Spritesheet.mat
+  uploadId: 1059438

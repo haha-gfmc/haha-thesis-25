@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 7b4d6269fe3fd5a439f281376a425b25
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 260560
+  packageName: Prefab Brush - Easy Object Placement Tool & Level Designer
+  packageVersion: 1.5.7
+  assetPath: Assets/Harpia Games/Prefabs Brush/Scripts/Editor/PB_SpecialEffects.cs
+  uploadId: 971710

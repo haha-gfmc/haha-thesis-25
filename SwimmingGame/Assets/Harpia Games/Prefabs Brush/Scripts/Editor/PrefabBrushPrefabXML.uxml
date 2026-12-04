@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="PrefabBrushStyles.uss"/>
+    <ui:VisualElement name="prefab" class="prefab">
+        <ui:VisualElement name="icon" picking-mode="Ignore" class="prefab-icon">
+            <ui:Button text="X" name="remove" class="prefab-remove"/>
+            <ui:VisualElement name="Icons" picking-mode="Ignore" class="prefab-status-icons">
+                <ui:VisualElement name="custom-props-icon-pencil" picking-mode="Ignore" class="prefab-status-icon"/>
+                <ui:VisualElement name="rigidbody-icon" picking-mode="Ignore" class="prefab-status-icon"/>
+                <ui:VisualElement name="icon-collider" picking-mode="Ignore" class="prefab-status-icon"/>
+                <ui:VisualElement name="attractor-icon" picking-mode="Ignore" class="prefab-status-icon"/>
+                <ui:VisualElement name="custom-pivot-icon" picking-mode="Ignore" class="prefab-status-icon"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label text="Prefab Name" name="name" picking-mode="Ignore" class="prefab-name"/>
+    </ui:VisualElement>
+</ui:UXML>

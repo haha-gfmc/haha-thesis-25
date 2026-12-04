@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 8678876dfc91a7042824e7c11ae65ba7
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/SelectionSets/SelectionSet_DemoScene.asset
+  uploadId: 1059438

@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: b30e4eaa2ba847b4c8323cdc2fc11699
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 369696
+  packageName: PolyPaint - Vertex/Normal Painter
+  packageVersion: 1.1.0
+  assetPath: Assets/PolyPaint/Snapshots/Snapshot_SkySphereSunset.asset
+  uploadId: 1059438
