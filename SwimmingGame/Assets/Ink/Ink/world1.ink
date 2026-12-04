@@ -73,6 +73,7 @@ VAR removedLibraryEntranceBlock=false
 }
 -> END
 
+
 === coralnetAddedAnswer ===
 ~ triggerMetamorphosis()
 ~ playOneShot("event:/Overworld/Things/Coralnet Metamorphosis",1)
