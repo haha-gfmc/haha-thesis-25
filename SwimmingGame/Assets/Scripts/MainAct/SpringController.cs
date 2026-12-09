@@ -59,10 +59,13 @@ public class SpringController : SexSpring
         ogShakeAmplitude=cinemachineBasicMultiChannelPerlin.AmplitudeGain;
         ogShakeFrequency=cinemachineBasicMultiChannelPerlin.FrequencyGain;
         ogCameraNoiseSettings=cinemachineBasicMultiChannelPerlin.NoiseProfile;
+
     }
 
     private void Update()
     {
+        Cursor.lockState = CursorLockMode.Locked;  // Locks the cursor to the center of the screen
+
         if (!canMove) return; // Disable movement logic if canMove is false
 
         if (playerInput.movingForward && !playerInput.prevMovingForward)
