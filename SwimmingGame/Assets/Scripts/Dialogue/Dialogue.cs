@@ -455,7 +455,7 @@ public class Dialogue : MonoBehaviour
     }
 
     //Show spoken text (not choices) on UI
-    void ShowText()
+    public void ShowText()
     {
         textBox.SetActive(true);
         //lineTMP.text=GetWordByWordLine(displayText,Mathf.FloorToInt(currentCharacterIndex));

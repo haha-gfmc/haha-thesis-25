@@ -515,6 +515,7 @@ MC: Ah...
 I see.
 ~ pause(4)
 ~ finishTutorialPart(0)
+Enkidu: Tell me now...
 Enkidu: Are you relaxed?
 +   [Yes.]
     MC: ...yes.

@@ -233,6 +233,8 @@ public class CuddleDialogue : Dialogue
     }
 
     public override void ChangeView(int i){
+        bool showingText=canvasParent.activeInHierarchy;
+
         if(choiceRectScales!=null && choiceRectScales.Length>0){
             for(var k=0;k<choiceTextBoxes.Length;k++){
                 choiceRects[k].localScale=choiceRectScales[k];
@@ -256,6 +258,8 @@ public class CuddleDialogue : Dialogue
         if(cuddleCameraManager!=null) cuddleCameraManager.shotIndex=currentViewIndex;
 
         SetUpView();
+        
+        if(showingText) ShowText();
     }
 
 
