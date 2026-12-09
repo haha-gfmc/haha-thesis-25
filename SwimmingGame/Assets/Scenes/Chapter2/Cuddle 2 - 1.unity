@@ -369,7 +369,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &21586277
 Transform:
   m_ObjectHideFlags: 0
@@ -423,10 +423,10 @@ Light:
   m_GameObject: {fileID: 21586276}
   m_Enabled: 1
   serializedVersion: 13
-  m_Type: 0
+  m_Type: 2
   m_Color: {r: 0.11542504, g: 0.12972845, b: 0.36164707, a: 0.41245204}
   m_Intensity: 600
-  m_Range: 14.3
+  m_Range: 25
   m_SpotAngle: 113.90905
   m_InnerSpotAngle: 82.74512
   m_CookieSize2D: {x: 10, y: 10}
@@ -1131,7 +1131,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &171881699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1887,7 +1887,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!108 &433013617
 Light:
   m_ObjectHideFlags: 0
@@ -2012,13 +2012,21 @@ MonoBehaviour:
   directionalLight: {fileID: 433013617}
   spotlight: {fileID: 21586279}
   colorList:
-  - {r: 0.045423873, g: 0.2264151, b: 0.016375916, a: 0}
-  - {r: 0.41509432, g: 0.063960984, b: 0.063960984, a: 0}
-  - {r: 0.1390569, g: 0.16502555, b: 0.5597484, a: 0}
+  - {r: 0.4716981, g: 0.116402626, b: 0, a: 0}
+  - {r: 0.41568628, g: 0.0627451, b: 0.1176414, a: 0}
+  - {r: 0.23469013, g: 0, b: 0.5471698, a: 0}
   - {r: 0.34591186, g: 0.08810959, b: 0.31930003, a: 0}
   lightPulseInterval: 1
   lightChangeInterval: 2
   lightOffColor: {r: 0.08176088, g: 0.07944689, b: 0.07944689, a: 1}
+  volume: {fileID: 43610878}
+  minFocalLength: 8
+  maxFocalLength: 15
+  depthOfFieldPulsePeriod: 10
+  minVignetteIntensity: 0.3
+  maxVignetteIntensity: 0.5
+  background: {fileID: 2080023800}
+  backgroundColorLerpValue: 1
 --- !u!1 &490750220
 GameObject:
   m_ObjectHideFlags: 0
@@ -8537,7 +8545,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1740776444
 Transform:
   m_ObjectHideFlags: 0
@@ -10705,6 +10713,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2079498085}
   m_CullTransparentMesh: 1
+--- !u!23 &2080023800 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: ae1ded9d6f821e14a810e6180ae10c78, type: 3}
+  m_PrefabInstance: {fileID: 1076249766}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2104810465
 GameObject:
   m_ObjectHideFlags: 0

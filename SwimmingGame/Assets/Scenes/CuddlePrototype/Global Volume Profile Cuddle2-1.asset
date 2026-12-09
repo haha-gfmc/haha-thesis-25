@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 558a8e2b6826cf840aae193990ba9f2e, type: 3}
   m_Name: ShadowsMidtonesHighlights
   m_EditorClassIdentifier: 
-  active: 1
+  active: 0
   shadows:
     m_OverrideState: 0
     m_Value: {x: 1, y: 1, z: 1, w: 0}
@@ -46,9 +46,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 97c23e3b12dc18c42a140437e53d3951, type: 3}
   m_Name: Tonemapping
   m_EditorClassIdentifier: 
-  active: 1
+  active: 0
   mode:
-    m_OverrideState: 0
+    m_OverrideState: 1
     m_Value: 0
   neutralHDRRangeReductionMode:
     m_OverrideState: 0
@@ -86,7 +86,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 29fa0085f50d5e54f8144f766051a691, type: 3}
   m_Name: FilmGrain
   m_EditorClassIdentifier: 
-  active: 1
+  active: 0
   type:
     m_OverrideState: 1
     m_Value: 9
@@ -170,7 +170,7 @@ MonoBehaviour:
     m_Value: 1
   threshold:
     m_OverrideState: 1
-    m_Value: 0.97
+    m_Value: 0.88
   intensity:
     m_OverrideState: 1
     m_Value: 24.4
@@ -241,7 +241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb60a22f311433c4c962b888d1393f88, type: 3}
   m_Name: PaniniProjection
   m_EditorClassIdentifier: 
-  active: 1
+  active: 0
   distance:
     m_OverrideState: 0
     m_Value: 0
@@ -262,17 +262,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   active: 1
   color:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: {r: 0.7106918, g: 0.7030462, b: 0.56542456, a: 1}
   center:
     m_OverrideState: 1
     m_Value: {x: 0.5, y: 0.5}
   intensity:
     m_OverrideState: 1
-    m_Value: 0.572
+    m_Value: 0.4766418
   smoothness:
     m_OverrideState: 1
-    m_Value: 0.305
+    m_Value: 0.381
   rounded:
     m_OverrideState: 0
     m_Value: 0
@@ -291,10 +291,10 @@ MonoBehaviour:
   active: 1
   shadows:
     m_OverrideState: 1
-    m_Value: {r: 0.036725555, g: 0.06918234, b: 0.0067441785, a: 1}
+    m_Value: {r: 0, g: 0.1509434, b: 0.03920609, a: 1}
   highlights:
     m_OverrideState: 1
-    m_Value: {r: 0.89411765, g: 0.972549, b: 0.8960544, a: 1}
+    m_Value: {r: 1, g: 0.41823888, b: 0.5493778, a: 1}
   balance:
     m_OverrideState: 0
     m_Value: 0
@@ -563,14 +563,14 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: 6
   colorFilter:
-    m_OverrideState: 1
-    m_Value: {r: 0.94654083, g: 0.9678159, b: 1, a: 1}
+    m_OverrideState: 0
+    m_Value: {r: 1, g: 0.827044, b: 0.8605193, a: 1}
   hueShift:
-    m_OverrideState: 1
+    m_OverrideState: 0
     m_Value: 0
   saturation:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: -3
 --- !u!114 &8646205414951815181
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -583,7 +583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c01700fd266d6914ababb731e09af2eb, type: 3}
   m_Name: DepthOfField
   m_EditorClassIdentifier: 
-  active: 0
+  active: 1
   mode:
     m_OverrideState: 1
     m_Value: 2
@@ -607,7 +607,7 @@ MonoBehaviour:
     m_Value: 5.6
   focalLength:
     m_OverrideState: 1
-    m_Value: 22
+    m_Value: 9
   bladeCount:
     m_OverrideState: 0
     m_Value: 5

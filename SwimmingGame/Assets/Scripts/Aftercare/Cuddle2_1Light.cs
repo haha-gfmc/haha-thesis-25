@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 public class Cuddle2_1Light : MonoBehaviour
 {
@@ -22,6 +24,24 @@ public class Cuddle2_1Light : MonoBehaviour
     private float lightChangeTimer = 0f;
     private float fogChangeTimer = 0f;
 
+    public Volume volume;
+    private DepthOfField depthOfField;
+
+    public float minFocalLength=0f;
+    public float maxFocalLength=0f;
+    public float depthOfFieldPulsePeriod=5f;
+    private float depthOfFieldTimer=0f;
+    private float initialFocalLength;
+
+    private Vignette vignette;
+    public float minVignetteIntensity;
+    public float maxVignetteIntensity;
+    private float initialVignetteIntensity;
+
+    public MeshRenderer background;
+    private Material material;
+    public float backgroundColorLerpValue=1f;
+
     void Start()
     {
         if (directionalLight != null)
@@ -29,11 +49,16 @@ public class Cuddle2_1Light : MonoBehaviour
             currentLightColor = directionalLight.color;
         }
         currentFogColor = RenderSettings.fogColor;
+
+        volume.sharedProfile.TryGet<DepthOfField>(out depthOfField);
+        initialFocalLength=depthOfField.focalLength.value;
+        volume.sharedProfile.TryGet<Vignette>(out vignette);
+        initialVignetteIntensity=vignette.intensity.value;
+        
     }
 
     void Update()
     {
-        
         //Update light pulse
         lightPulseTimer += Time.deltaTime;
         float lightFrequency = (Mathf.PI * 2) / lightPulseInterval; // Frequency based on interval
@@ -54,6 +79,13 @@ public class Cuddle2_1Light : MonoBehaviour
             lightChangeTimer = 0f;
             currentLightColor = GetRandomColor(currentLightColor);
         }
+
+        background.material.SetColor("_Emission",Color.Lerp(background.material.GetColor("_Emission"),currentLightColor,Time.deltaTime*backgroundColorLerpValue));
+
+        //change depth of field
+        depthOfFieldTimer+=Time.deltaTime;
+        depthOfField.focalLength.value=minFocalLength+(maxFocalLength-minFocalLength)*(1+Mathf.Sin(depthOfFieldTimer*Mathf.PI*2f/depthOfFieldPulsePeriod))/2f;
+        vignette.intensity.value=minVignetteIntensity+(maxVignetteIntensity-minVignetteIntensity)*(1+Mathf.Sin(depthOfFieldTimer*Mathf.PI*2f/depthOfFieldPulsePeriod))/2f;
     
 
         // Update fog pulse
@@ -88,5 +120,11 @@ public class Cuddle2_1Light : MonoBehaviour
         }
 
         return newColor;
+    }
+
+    void OnDestroy()
+    {
+        depthOfField.focalLength.value=initialFocalLength;
+        vignette.intensity.value=initialVignetteIntensity;
     }
 }
