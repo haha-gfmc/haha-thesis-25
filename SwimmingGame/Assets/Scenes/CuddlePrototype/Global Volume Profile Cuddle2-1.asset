@@ -185,10 +185,10 @@ MonoBehaviour:
     m_Value: {r: 0.9622642, g: 0.9622642, b: 0.9622642, a: 1}
   highQualityFiltering:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 1
   filter:
     m_OverrideState: 0
-    m_Value: 0
+    m_Value: 1
   downscale:
     m_OverrideState: 0
     m_Value: 0
