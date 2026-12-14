@@ -53941,11 +53941,11 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: a6be43e24ce108f4f8bbfcd7c34e8032, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: f0cda957e8418ba4885b086f1e94dbc1, type: 2}
+      objectReference: {fileID: 2100000, guid: bf8090d76dd9bd743b9a2c6cf60a8378, type: 2}
     - target: {fileID: -7511558181221131132, guid: a6be43e24ce108f4f8bbfcd7c34e8032, type: 3}
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
-      objectReference: {fileID: 2100000, guid: 54a202cf78089b8488cd1ff6c67c6d70, type: 2}
+      objectReference: {fileID: 2100000, guid: f3dd6d4fb21bbbd4b96005b09a053a05, type: 2}
     - target: {fileID: 919132149155446097, guid: a6be43e24ce108f4f8bbfcd7c34e8032, type: 3}
       propertyPath: m_Name
       value: SexObjectHeadEnkidu
@@ -71149,7 +71149,7 @@ MonoBehaviour:
   m_AttachmentType: 1
   m_ConstrainOrientation: 0
   m_Projection: 0
-  m_Compliance: 0.001
+  m_Compliance: 0.01
   breakThreshold: Infinity
 --- !u!1001 &4046703020339085165
 PrefabInstance:
@@ -75082,7 +75082,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4747da60837c44f9ba4b4a86879bcc8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  material: {fileID: 2100000, guid: ac57c93f2da682d45943c286e9832622, type: 2}
+  material: {fileID: 2100000, guid: b906d5058c3413944b2d696e633cd0b1, type: 2}
   renderParameters:
     layer: 0
     lightProbeUsage: 1
