@@ -4,11 +4,16 @@ using UnityEngine;
 
 public class ShowcaseModeSetup : MonoBehaviour
 {
-    public void ShowcaseMode()
+    public void Start()
+    {
+        if(PlayerPrefs.GetInt("overrideShowcaseMode")==1) ShowcaseMode(true);
+    }
+    public void ShowcaseMode(bool overriding=false)
     {
         PlayerPrefs.SetInt("showcaseMode", 1);
         ResetManager.reset=(PlayerPrefs.GetInt("showcaseMode")==1);
-        FindObjectOfType<LevelLoader>().LoadLevel();
+        if(!overriding) FindObjectOfType<LevelLoader>().LoadLevel();
+        else FindObjectOfType<LevelLoader>().LoadLevel("",0f);
         Menu menu=FindObjectOfType<Menu>();
         menu.active=false;
     }

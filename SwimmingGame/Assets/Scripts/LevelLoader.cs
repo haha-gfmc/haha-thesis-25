@@ -274,12 +274,14 @@ public class LevelLoader : MonoBehaviour
         overrideTime=time;
     }
 
-    public void LoadLevel(string destination = "")
+    public void LoadLevel(string destination = "", float overrideTransitionTime=-1f)
     {
         if (destination == "")
         {
             destination = destinationScene;
         }
+
+        if(overrideTransitionTime!=-1f) transitionTime=overrideTransitionTime;
 
         if (useCrossFade)
         {

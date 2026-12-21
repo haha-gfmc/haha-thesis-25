@@ -165,11 +165,25 @@ public class Menu : MonoBehaviour
         {
              // showcase mode keys
             if(Input.GetKeyDown(KeyCode.S)){
-                int i = PlayerPrefs.GetInt("showcaseMode");
-                if (i == 0) i = 1;
-                else i = 0;
-                PlayerPrefs.SetInt("showcaseMode", i);
-                debugTMP.text = "showcase mode: " + i;
+                int i = PlayerPrefs.GetInt("overrideShowcaseMode");
+                //Override showcase mode
+                if(Input.GetKey(KeyCode.LeftShift) && Input.GetKey(KeyCode.RightShift))
+                {
+                    if (i == 0) i = 1;
+                    else i = 0;
+                    PlayerPrefs.SetInt("overrideShowcaseMode", i);
+                    PlayerPrefs.SetInt("showcaseMode", i);
+                    debugTMP.text = "override showcase mode: " + i;
+                }
+                else if(i==0)
+                {
+                    i = PlayerPrefs.GetInt("showcaseMode");
+                    if (i == 0) i = 1;
+                    else i = 0;
+                    PlayerPrefs.SetInt("showcaseMode", i);
+                    debugTMP.text = "showcase mode: " + i;
+                    ResetManager.reset=(PlayerPrefs.GetInt("showcaseMode")==1);
+                }
                 ResetManager.reset=(PlayerPrefs.GetInt("showcaseMode")==1);
                 debugTMP.gameObject.SetActive(true);
                 StartCoroutine(HideDebugTMP());
@@ -735,6 +749,8 @@ public class Menu : MonoBehaviour
             buttonIndex=0;
         }
 
+        if(PlayerPrefs.GetInt("overrideShowcaseMode")==1) PlayerPrefs.SetInt("showcaseMode",1);
+
         ShowcaseMode(PlayerPrefs.GetInt("showcaseMode")==1);
 
     }
@@ -762,6 +778,21 @@ public class Menu : MonoBehaviour
             newArrayEvents[newArrayEvents.Length-1]=chapterSelectEvents[chapterSelectEvents.Length-1];
             chapterSelectButtons=newArrayButtons;
             chapterSelectEvents=newArrayEvents;
+        }
+        // Blocking "Chapter Select" button in start menu
+        if (SceneManager.GetActiveScene().name=="GameStart" && PlayerPrefs.GetInt("overrideShowcaseMode")==1)
+        {
+            GameObject[] newArrayButtons= new GameObject[buttons.Length-1];
+            UnityEvent[] newArrayEvents= new UnityEvent[buttonEvents.Length-1];
+            newArrayButtons[0]=buttons[0];
+            newArrayEvents[0]=buttonEvents[0];
+            for(var i = 2; i < buttons.Length; i++)
+            {
+                newArrayButtons[i-1]=buttons[i];
+                newArrayEvents[i-1]=buttonEvents[i];
+            }
+            buttons=newArrayButtons;
+            buttonEvents=newArrayEvents;
         }
         
     }
