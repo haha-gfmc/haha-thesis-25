@@ -101,6 +101,9 @@ public class SwimmerSinging : Singing
     void Update()
     {
         if(canSing){
+
+            Cursor.lockState = CursorLockMode.Locked;  // Locks the cursor to the center of the screen
+
             
             if(playerInput.shiftLeft && !playerInput.shiftRight && !playerInput.shiftTwice){
                 shiftingAmount=-1;

@@ -54,6 +54,7 @@
 			<destination>{e90f5152-5937-489a-bec4-6127821b3090}</destination>
 			<destination>{fa42a42e-8671-4fac-8338-df95e1923c5e}</destination>
 			<destination>{9ed98f08-e67c-4cc3-ac0f-02b94cec5408}</destination>
+			<destination>{79b6f321-d967-4f61-b593-7bec9eb4de38}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{0deccb94-e98c-4bb9-915f-e4508e4d378f}">

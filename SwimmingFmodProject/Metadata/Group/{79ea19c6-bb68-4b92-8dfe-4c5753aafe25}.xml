@@ -4,6 +4,9 @@
 		<property name="name">
 			<value>Music</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{93af6eaa-9f2b-4828-bbf9-95588ddf6984}</destination>
+		</relationship>
 		<relationship name="effectChain">
 			<destination>{28e2c623-b4cc-4cae-b7ec-c3d3f35794e2}</destination>
 		</relationship>
@@ -12,6 +15,26 @@
 		</relationship>
 		<relationship name="output">
 			<destination>{0216fdfc-f0aa-42bb-a872-9f323595c46b}</destination>
+		</relationship>
+	</object>
+	<object class="SidechainModulator" id="{93af6eaa-9f2b-4828-bbf9-95588ddf6984}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>volume</value>
+		</property>
+		<property name="amount">
+			<value>32</value>
+		</property>
+		<property name="attackTime">
+			<value>50</value>
+		</property>
+		<property name="releaseTime">
+			<value>500</value>
+		</property>
+		<property name="maximumThreshold">
+			<value>8</value>
+		</property>
+		<relationship name="sidechains">
+			<destination>{79b6f321-d967-4f61-b593-7bec9eb4de38}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusEffectChain" id="{28e2c623-b4cc-4cae-b7ec-c3d3f35794e2}">
