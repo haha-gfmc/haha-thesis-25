@@ -459,7 +459,7 @@ public class Dialogue : MonoBehaviour
     {
         textBox.SetActive(true);
         //lineTMP.text=GetWordByWordLine(displayText,Mathf.FloorToInt(currentCharacterIndex));
-        string text = displayText.Substring(0, Mathf.FloorToInt(currentCharacterIndex));
+        string text = displayText.Substring(0, Mathf.Min(Mathf.FloorToInt(currentCharacterIndex),displayText.Length));
         if (currentCharacterIndex < displayText.Length && currentCharacterIndex > 1)
         {
             if (inlinePauseTimer <= 0f) text = displayText.Substring(0, Mathf.Max(text.Length - 1, 0)) + "<color=" + nextCharColor + "><size=" + nextCharSize.ToString() + ">" + text[Mathf.Max(text.Length - 1, 0)] + "</size></color>";

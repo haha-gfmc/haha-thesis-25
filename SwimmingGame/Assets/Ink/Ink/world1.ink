@@ -1423,8 +1423,8 @@ Teacher: And that climax... Did you expect it to just fall off like that?
     MC: No! Does that mean we can't do it again?
     Teacher: Haha, no, I think it grows back.
     MC: I see.
-- ~ changeDialogueView(4)
-MC: By the way..
+- MC: By the way..
+~ changeDialogueView(4)
 Teacher: Yes?
 MC: What attracted you to me?
 Teacher: Oh. Hmm...
