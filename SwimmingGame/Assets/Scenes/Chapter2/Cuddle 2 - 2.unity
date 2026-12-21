@@ -37197,17 +37197,26 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6943024384704034330}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 02959eddb5cd96b4d919f9e794237060, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   directionalLight: {fileID: 7596509911327628740}
+  spotlight: {fileID: 0}
   colorList:
   - {r: 0.9748427, g: 0.95202935, b: 0.8859419, a: 1}
   lightPulseInterval: 60
   lightChangeInterval: 60
   lightOffColor: {r: 0, g: 0, b: 0, a: 1}
+  volume: {fileID: 0}
+  minFocalLength: 0
+  maxFocalLength: 0
+  depthOfFieldPulsePeriod: 5
+  minVignetteIntensity: 0
+  maxVignetteIntensity: 0
+  background: {fileID: 0}
+  backgroundColorLerpValue: 1
 --- !u!1001 &6997300347698474108
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -164,6 +164,19 @@ public class Menu : MonoBehaviour
         if ((Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift)))
         {
              // showcase mode keys
+            if(Input.GetKeyDown(KeyCode.V)){
+                int i = PlayerPrefs.GetInt("overrideShowcaseMode");
+                //Override showcase mode
+                if (i == 0) i = 1;
+                else i = 0;
+                PlayerPrefs.SetInt("overrideShowcaseMode", i);
+                PlayerPrefs.SetInt("showcaseMode", i);
+                debugTMP.text = "override showcase mode: " + i;
+                ResetManager.reset=(PlayerPrefs.GetInt("showcaseMode")==1);
+                debugTMP.gameObject.SetActive(true);
+                StartCoroutine(HideDebugTMP());
+            }
+
             if(Input.GetKeyDown(KeyCode.S)){
                 int i = PlayerPrefs.GetInt("overrideShowcaseMode");
                 //Override showcase mode
