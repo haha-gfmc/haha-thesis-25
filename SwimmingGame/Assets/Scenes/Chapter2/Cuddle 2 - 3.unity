@@ -13,7 +13,7 @@ OcclusionCullingSettings:
 --- !u!104 &2
 RenderSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 9
+  serializedVersion: 10
   m_Fog: 1
   m_FogColor: {r: 0.57022077, g: 0.6552682, b: 0.8113208, a: 1}
   m_FogMode: 3
@@ -38,13 +38,12 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.18028378, g: 0.22571412, b: 0.30692285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
   m_ObjectHideFlags: 0
-  serializedVersion: 12
-  m_GIWorkflowMode: 1
+  serializedVersion: 13
+  m_BakeOnSceneLoad: 0
   m_GISettings:
     serializedVersion: 2
     m_BounceScale: 1
@@ -67,9 +66,6 @@ LightmapSettings:
     m_LightmapParameters: {fileID: 0}
     m_LightmapsBakeMode: 1
     m_TextureCompression: 1
-    m_FinalGather: 0
-    m_FinalGatherFiltering: 1
-    m_FinalGatherRayCount: 256
     m_ReflectionCompression: 2
     m_MixedBakeMode: 2
     m_BakeBackend: 1
@@ -97,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 20201, guid: 0000000000000000f000000000000000, type: 0}
   m_LightingSettings: {fileID: 0}
 --- !u!196 &4
 NavMeshSettings:
@@ -152,139 +148,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7fa80e7116296f4eb4f49ec1544ee22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  renderSettingsBounces: 5
-  renderSettingsGISamples: 16
-  renderSettingsGIBackFaceWeight: 0
-  renderSettingsTileSize: 512
-  renderSettingsPriority: 2
-  renderSettingsTexelsPerUnit: 20
-  renderSettingsForceRefresh: 1
-  renderSettingsForceRebuildGeometry: 1
-  renderSettingsPerformRendering: 1
-  renderSettingsUserRenderMode: 0
-  renderSettingsDistanceShadowmask: 0
-  renderSettingsSettingsMode: 0
-  renderSettingsFixSeams: 1
-  renderSettingsDenoise: 1
-  renderSettingsDenoise2x: 0
-  renderSettingsEncode: 1
-  renderSettingsEncodeMode: 0
-  renderSettingsOverwriteWarning: 0
-  renderSettingsAutoAtlas: 1
-  renderSettingsUnwrapUVs: 1
-  renderSettingsForceDisableUnwrapUVs: 0
-  renderSettingsMaxAutoResolution: 4096
-  renderSettingsMinAutoResolution: 16
-  renderSettingsUnloadScenes: 1
-  renderSettingsAdjustSamples: 1
-  renderSettingsGILODMode: 2
-  renderSettingsGILODModeEnabled: 0
-  renderSettingsCheckOverlaps: 0
-  renderSettingsSkipOutOfBoundsUVs: 1
-  renderSettingsHackEmissiveBoost: 1
-  renderSettingsHackIndirectBoost: 1
-  renderSettingsTempPath: 
-  renderSettingsOutPath: 
-  renderSettingsUseScenePath: 0
-  renderSettingsHackAOIntensity: 0
-  renderSettingsHackAOSamples: 16
-  renderSettingsHackAORadius: 1
-  renderSettingsShowAOSettings: 0
-  renderSettingsShowTasks: 1
-  renderSettingsShowTasks2: 0
-  renderSettingsShowPaths: 1
-  renderSettingsShowNet: 1
-  renderSettingsOcclusionProbes: 0
-  renderSettingsTexelsPerMap: 0
-  renderSettingsTexelsColor: 1
-  renderSettingsTexelsMask: 1
-  renderSettingsTexelsDir: 1
-  renderSettingsShowDirWarning: 1
-  renderSettingsRenderDirMode: 0
-  renderSettingsShowCheckerSettings: 0
-  renderSettingsSamplesWarning: 1
-  renderSettingsSuppressPopups: 0
-  renderSettingsPrefabWarning: 1
-  renderSettingsSplitByScene: 0
-  renderSettingsSplitByTag: 0
-  renderSettingsUVPaddingMax: 0
-  renderSettingsPostPacking: 1
-  renderSettingsHoleFilling: 0
-  renderSettingsBeepOnFinish: 0
-  renderSettingsExportTerrainAsHeightmap: 1
-  renderSettingsRTXMode: 0
-  renderSettingsLightProbeMode: 1
-  renderSettingsClientMode: 0
-  renderSettingsServerAddress: 127.0.0.1
-  renderSettingsUnwrapper: 0
-  renderSettingsDenoiserType: 100
-  renderSettingsExportTerrainTrees: 0
-  renderSettingsShowPerf: 1
-  renderSettingsSampleDiv: 1
-  renderSettingsAtlasPacker: 0
-  renderSettingsBatchPoints: 1
-  renderSettingsCompressVolumes: 0
-  renderSettingsBatchAreaLightSampleLimit: 0
-  renderSettingsSector: {fileID: 0}
-  renderSettingsRTPVExport: 1
-  renderSettingsRTPVSceneView: 0
-  renderSettingsRTPVHDR: 0
-  renderSettingsRTPVWidth: 640
-  renderSettingsRTPVHeight: 360
-  lastBakeTime: 0
-  enlightenWarningShown: 0
-  enlightenWarningShown2: 0
-  uniqueLights: []
-  lights: []
-  implicitGroups: []
-  implicitGroupedObjects: []
-  bounds: []
-  hasEmissive: 
-  uvBuffOffsets: 
-  uvBuffLengths: 
-  uvSrcBuff: []
-  uvDestBuff: []
-  lmrIndicesOffsets: 
-  lmrIndicesLengths: 
-  lmrIndicesBuff: 
-  lmGroupLODResFlags: 
-  lmGroupMinLOD: 
-  lmGroupLODMatrix: 
-  serverGetFileList: []
-  lightmapHasColor: 
-  lightmapHasMask: 
-  lightmapHasDir: 
-  lightmapHasRNM: 
-  modifiedAssetPathList: []
-  modifiedAssets: []
-  maps: []
-  masks: []
-  dirMaps: []
-  rnmMaps0: []
-  rnmMaps1: []
-  rnmMaps2: []
-  mapsMode: 
-  bakedRenderers: []
-  bakedIDs: 
-  bakedScaleOffset: []
-  bakedVertexOffset: 
-  bakedVertexColorMesh: []
-  nonBakedRenderers: []
-  bakedLights: []
-  bakedLightChannels: 
-  bakedRenderersTerrain: []
-  bakedIDsTerrain: 
-  bakedScaleOffsetTerrain: []
-  assetList: []
-  uvOverlapAssetList: 
-  idremap: 
-  usesRealtimeGI: 0
-  emptyDirectionTex: {fileID: 0}
-  anyVolumes: 0
-  compressedVolumes: 0
-  sectors: []
-  prevBakedProbes: []
-  prevBakedProbePos: []
 --- !u!4 &1002639375
 Transform:
   m_ObjectHideFlags: 1
@@ -308,119 +171,99 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 1229205114113631601, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 1229205114113631601, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: sharedProfile
       value: 
-      objectReference: {fileID: 11400000, guid: 2ea59bacfb6fdb34e8684c752a345c50,
-        type: 2}
-    - target: {fileID: 1681881054894580136, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+      objectReference: {fileID: 11400000, guid: 2ea59bacfb6fdb34e8684c752a345c50, type: 2}
+    - target: {fileID: 1681881054894580136, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_text
       value: \nConnect with everybody.
       objectReference: {fileID: 0}
-    - target: {fileID: 1919773268256577499, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 1919773268256577499, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: destinationScene
       value: Chapter 2 - 2
       objectReference: {fileID: 0}
-    - target: {fileID: 3158566912845718169, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 3158566912845718169, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: currentKnotName
       value: OrgyAftercare2
       objectReference: {fileID: 0}
-    - target: {fileID: 3158566912845718169, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 3158566912845718169, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: burstAfterEveryLine
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 3198570322287704762, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 3198570322287704762, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4900243088876409667, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 4900243088876409667, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5104330096273657441, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 5104330096273657441, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_Name
       value: Cuddle 2 - 2
       objectReference: {fileID: 0}
-    - target: {fileID: 5224708844130281029, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 5224708844130281029, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5224708844130281029, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: fogOffColor.b
       value: 0.7411765
       objectReference: {fileID: 0}
-    - target: {fileID: 5224708844130281029, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 5224708844130281029, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: fogOffColor.g
       value: 0.7411765
       objectReference: {fileID: 0}
-    - target: {fileID: 5224708844130281029, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 5224708844130281029, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: fogOffColor.r
       value: 0.7411765
       objectReference: {fileID: 0}
-    - target: {fileID: 5991656124959375200, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 5991656124959375200, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 970.5716
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalPosition.y
       value: 635.15656
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.7269715
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalRotation.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 6003822452156244551, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7942833816899125387, guid: 3975a0519d94bd64381d42c942b069c7,
-        type: 3}
+    - target: {fileID: 7942833816899125387, guid: 3975a0519d94bd64381d42c942b069c7, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
