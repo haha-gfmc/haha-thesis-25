@@ -299,7 +299,7 @@ PrefabInstance:
       objectReference: {fileID: 1697698002}
     - target: {fileID: 638799640108321009, guid: d5fb6ac750f88b3409218636f1413d88, type: 3}
       propertyPath: buttonEvents.Array.data[0].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
-      value: Showcase Mode Setup
+      value: Content Warning
       objectReference: {fileID: 0}
     - target: {fileID: 1876738549419460480, guid: d5fb6ac750f88b3409218636f1413d88, type: 3}
       propertyPath: m_IsActive

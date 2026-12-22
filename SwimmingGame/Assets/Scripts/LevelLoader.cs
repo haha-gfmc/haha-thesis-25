@@ -140,6 +140,7 @@ public class LevelLoader : MonoBehaviour
         timer -= deltaTime;
         if (timer <= 0f && countdown)
         {
+            countdown=false;
             LoadLevel(); 
         }
 
