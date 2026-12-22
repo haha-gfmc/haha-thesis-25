@@ -13,7 +13,7 @@ public class ShowcaseModeSetup : MonoBehaviour
         PlayerPrefs.SetInt("showcaseMode", 1);
         ResetManager.reset=(PlayerPrefs.GetInt("showcaseMode")==1);
         if(!overriding) FindObjectOfType<LevelLoader>().LoadLevel();
-        else FindObjectOfType<LevelLoader>().LoadLevel("",0f);
+        else FindObjectOfType<LevelLoader>().LoadLevelAdvanced("",0f);
         Menu menu=FindObjectOfType<Menu>();
         menu.active=false;
     }

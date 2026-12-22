@@ -274,14 +274,12 @@ public class LevelLoader : MonoBehaviour
         overrideTime=time;
     }
 
-    public void LoadLevel(string destination = "", float overrideTransitionTime=-1f)
+    public void LoadLevel(string destination = "")
     {
         if (destination == "")
         {
             destination = destinationScene;
         }
-
-        if(overrideTransitionTime!=-1f) transitionTime=overrideTransitionTime;
 
         if (useCrossFade)
         {
@@ -291,6 +289,12 @@ public class LevelLoader : MonoBehaviour
         {
             StartCoroutine(LoadLevelCoroutine(destination));
         }
+    }
+
+    public void LoadLevelAdvanced(string destination="",float overrideTransitionTime=-1f)
+    {
+        if(overrideTransitionTime!=-1f) transitionTime=overrideTransitionTime;
+        LoadLevel(destination);
     }
 
     public void EnsureSceneLoaderAndLoad(string currentScene, string destination, float crossFadeTime)
@@ -307,6 +311,17 @@ public class LevelLoader : MonoBehaviour
 
             yield return new WaitForSeconds(transitionTime);
         }
+
+        // set loading image to not transparent while loading
+        // DIRTY FIX
+        if (loadingImage != null)
+        {
+            Color c = loadingImage.color;
+            c.a = 1f;
+            loadingImage.color = c;
+            yield return null;
+        }
+
         if (SceneLoader.instance == null)
         {
             Debug.LogWarning("SceneLoader instance is null. Loading SceneLoader scene...");
