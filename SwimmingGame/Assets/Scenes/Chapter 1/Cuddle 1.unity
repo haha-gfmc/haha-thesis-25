@@ -8974,9 +8974,9 @@ MonoBehaviour:
   volumetricDustParticles: {fileID: 0}
   transforms:
   - {fileID: 1041380251}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1041380251}
+  - {fileID: 1041380251}
+  - {fileID: 1041380251}
 --- !u!1 &1067718714
 GameObject:
   m_ObjectHideFlags: 0
