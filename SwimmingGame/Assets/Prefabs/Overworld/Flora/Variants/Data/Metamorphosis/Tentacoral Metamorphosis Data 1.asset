@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 2b6c744b855f6f34e847059f03b00fa5, type: 3}
   m_Name: Tentacoral Metamorphosis Data 1
   m_EditorClassIdentifier: Assembly-CSharp::MetamorphosisData
   sprites:
