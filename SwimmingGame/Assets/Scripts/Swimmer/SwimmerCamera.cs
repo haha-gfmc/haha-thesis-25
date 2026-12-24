@@ -45,6 +45,7 @@ public class SwimmerCamera : MonoBehaviour
     private VolumeProfile profile;
 
     private ChromaticAberration chromaticAberration;
+    private Vignette vignette;
     private bool hasChromaticAberration=false;
     private float chromaticAberrationBaseIntensity;
     public float chromaticAberrationIntensityChange=0.2f;
@@ -68,6 +69,9 @@ public class SwimmerCamera : MonoBehaviour
     public float beatFovChange=5f;
     [Tooltip("Do FOV change every (this number) beats.")]
     public float beatFrequency=1f;
+    private float vignetteBaseIntensity;
+    private float vignetteTargetIntensity;
+    public float vignetteIntensityChange=.2f;
     private MusicBeat musicBeat;
     private PartyMusic partyMusic;
 
@@ -116,6 +120,10 @@ public class SwimmerCamera : MonoBehaviour
             hasPanini=true;
             paniniBaseIntensity=paniniProjection.distance.value;
             paniniTargetIntensity=paniniBaseIntensity;
+        }
+        if(profile.TryGet<Vignette>(out vignette)){
+            vignetteBaseIntensity=vignette.intensity.value;
+            vignetteTargetIntensity=vignetteBaseIntensity;
         }
 
         baseFov=camera.fieldOfView;
@@ -173,9 +181,11 @@ public class SwimmerCamera : MonoBehaviour
             if(MusicBeat.newBeat && musicBeat.timelineInfo.currentBeat%beatFrequency==0f){
                 if(partyMusic.IsMuffled()){
                     targetFov+=beatFovChange*.25f;
+                    vignetteTargetIntensity=vignetteBaseIntensity+vignetteIntensityChange;
                 }
                 else{
                     targetFov+=beatFovChange;
+                    vignetteTargetIntensity=vignetteBaseIntensity+vignetteIntensityChange;
                 }
             }
         }
@@ -225,6 +235,15 @@ public class SwimmerCamera : MonoBehaviour
             currentBaseFOV=slowFov;
         }
         targetFov=Mathf.Lerp(targetFov,currentBaseFOV,boostEffectRestoreSpeed*Time.deltaTime);
+
+
+        
+
+        if (vignette != null)
+        {
+            vignette.intensity.value=Mathf.Lerp(vignette.intensity.value,vignetteTargetIntensity,boostEffectChangeSpeed*Time.deltaTime);
+            vignetteTargetIntensity=Mathf.Lerp(vignetteTargetIntensity,vignetteBaseIntensity,boostEffectRestoreSpeed*Time.deltaTime);
+        }
         
 
         if(hasChromaticAberration){
@@ -256,7 +275,6 @@ public class SwimmerCamera : MonoBehaviour
             restoreDampingTrigger=false;
             Debug.Log("restore damping");
         }
-
 
 
     }
@@ -305,9 +323,10 @@ public class SwimmerCamera : MonoBehaviour
         shockwavePulseTrigger.EmitPulse(strength);
     }
 
-    void OnApplicationQuit(){
-        chromaticAberration.intensity.value=chromaticAberrationBaseIntensity;
-        paniniProjection.distance.value=paniniBaseIntensity;
+    void OnDestroy(){
+        if(chromaticAberration!=null) chromaticAberration.intensity.value=chromaticAberrationBaseIntensity;
+        if(paniniProjection!=null) paniniProjection.distance.value=paniniBaseIntensity;
+        if(vignette!=null) vignette.intensity.value=vignetteBaseIntensity;
         // for(int i=0;i<postProcessingValuesToChange.Length;i++){
         //     PostProcessingValueToChange ppv=postProcessingValuesToChange[i];
         //     if(ppv.hasComponent){

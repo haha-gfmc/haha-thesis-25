@@ -133,7 +133,7 @@ Material:
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
-    - _QueueControl: 0
+    - _QueueControl: 1
     - _QueueOffset: 0
     - _ROTATEWITHCAMERA: 1
     - _RandomizeHue: 0
