@@ -1218,6 +1218,23 @@ It's so sophisticated! I love it!!
 -> npcEnd ->
 -> END
 
+=== alienArtist2 === 
+# color: d6eaf6
+-> npcStart2 ->
+NPC: On the surface, artists put pieces of themselves in their art in an ill-conceived attempt to achieve immortality!
+It's so eristic! I love it!!
+-> npcEnd ->
+-> END
+
+=== alienArtist3 === 
+# color: d6eaf6
+-> npcStart2 ->
+NPC: On the surface, art mainly exists to the benefit of a speculative market based on name-recognition!
+It's so asinine! I love it!!
+-> npcEnd ->
+-> END
+
+
 === alienSexTalk4 === //ingame
 # color: d6eaf6
 -> npcStart2 ->
