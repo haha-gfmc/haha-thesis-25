@@ -107,6 +107,7 @@
 		<property name="length">
 			<value>1.5</value>
 		</property>
+		<property name="name" />
 		<relationship name="sounds">
 			<destination>{adad2bb8-614c-4a4b-9643-1bb211d47a53}</destination>
 			<destination>{c89a153a-9608-48d7-9b9c-692b0adcfb21}</destination>

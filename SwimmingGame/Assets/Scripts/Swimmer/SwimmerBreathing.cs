@@ -61,6 +61,11 @@ public class SwimmerBreathing : MonoBehaviour
     public Vector3 cameraTargetPosition;
     private Vector3 cameraOgPosition;
 
+    public SpriteRenderer waterDisturbance;
+    public float waterDisturbanceAppearanceTime=2f;
+    public float waterDistrubanceLerpSpeed=.1f;
+    private float waterDisturbanceTargetA;
+
 
     void Start()
     {
@@ -88,11 +93,24 @@ public class SwimmerBreathing : MonoBehaviour
         spotlight.intensity=0f;
 
         cameraOgPosition=camera.transform.position;
+
+        Color cc=waterDisturbance.color;
+        waterDisturbanceTargetA=cc.a;
+        cc.a=0f;
+        waterDisturbance.color=cc;
     }
 
     void Update()
     {
         timer+=Time.deltaTime;
+
+        if(timer>=waterDisturbanceAppearanceTime)
+        {
+            Color c=waterDisturbance.color;
+            c.a=Mathf.Lerp(c.a,waterDisturbanceTargetA,waterDistrubanceLerpSpeed*Time.deltaTime);
+            waterDisturbance.color=c;
+        }
+
         if (!emerged && timer > waterEmergeSoundDelay)
         {
             emerged=true;
@@ -148,11 +166,27 @@ public class SwimmerBreathing : MonoBehaviour
 
             if (breathingVolume >= minimumBreathingVolume && breathTimer>=maxTimeBetweenBreaths && !justBreathed)
             {
-                Sound.PlayOneShotVolume("event:/Overworld/Surface/Choke",1f);
                 breathTimer=0f;
                 justBreathed=true;
                 breathCounter+=1;
                 animator.SetTrigger("breath");
+                int breathType=Random.Range(0,3);
+                animator.SetInteger("breathType",breathType);
+                string path="event:/Overworld/Surface/Choke";
+                switch (breathType)
+                {
+                    case 0:
+                        path="event:/Overworld/Surface/Choke Short";
+                        break;
+                    case 1:
+                        path="event:/Overworld/Surface/Choke Long";
+                        break;
+                    case 2:
+                        path="event:/Overworld/Surface/Choke Double";
+                        break;    
+                }
+                Sound.PlayOneShotVolume(path,1f);
+
                 if(breathCounter==maxBreathes){
                     breathingWheel.SetActive(false);
                     chokingWheel.SetActive(true);

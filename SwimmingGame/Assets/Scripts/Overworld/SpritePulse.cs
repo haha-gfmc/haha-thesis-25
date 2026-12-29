@@ -8,6 +8,8 @@ public class SpritePulse : MonoBehaviour
     private float pulseTimer=0f;
     public float pulseIntensity=.1f;
     public float pulseOpacityIntensity=0f;
+    public float offset=0f;
+    public bool randomOffset;
     private Vector3 spriteOriginalScale;
     private Transform spriteTransform;
     private float initialOpacity;
@@ -18,7 +20,8 @@ public class SpritePulse : MonoBehaviour
         spriteRenderer=GetComponentInChildren<SpriteRenderer>();
         spriteTransform=spriteRenderer.transform;
         spriteOriginalScale=spriteTransform.localScale;
-        pulseTimer=Random.Range(0f,pulsePeriod);
+        if(randomOffset)pulseTimer=Random.Range(0f,pulsePeriod);
+        else pulseTimer+=offset;
         initialOpacity=spriteRenderer.color.a;
     }
 
